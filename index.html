@@ -660,6 +660,11 @@ body:not(.reader-on) .scan-live, body.reader-on .scan-idle, body.reader-on .shot
 #trShots{ display:flex; flex-wrap:wrap; gap:8px; } .tr-skipped{ color:#9eb6c8; font-size:13px; line-height:1.6; overflow-wrap:anywhere; }
 .tr-prompt{ padding:12px 14px; border-radius:12px; background:rgba(26,158,200,.1); border:1px solid var(--blue); color:#EAF2F8; line-height:1.5; } .tr-old{ display:block; margin-top:4px; color:#9eb6c8; font-size:13px; }
 #trEqWrap .onoff{ margin:0; }
+.tr-views{ display:flex; flex-wrap:wrap; gap:10px 24px; margin-bottom:12px; } .tr-views[hidden], .tr-views [hidden]{ display:none; }
+.tr-cards{ display:grid; gap:8px; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); } .tr-cards.is-compact{ grid-template-columns:repeat(auto-fill, minmax(72px, 1fr)); align-items:start; }
+.tr-card{ display:flex; flex-direction:column; align-items:center; gap:6px; min-width:0; padding:10px; background:var(--panel-2); border:1px solid rgba(255,255,255,.06); border-radius:10px; } .tr-card.is-small{ gap:4px; padding:6px 4px; }
+.tr-stats{ width:100%; display:grid; gap:4px; } .tr-card .btn{ margin-top:auto; }
+.tr-at{ display:flex; flex-wrap:wrap; justify-content:center; gap:2px 6px; color:#9eb6c8; font-size:10px; font-weight:700; line-height:1.4; } .tr-at .gl-count{ padding:0 4px; }
 .tr-pages{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:12px 0; } .tr-pages:empty{ display:none; } .tr-pages .ss-label{ margin:0 4px 0 0; }
 .tr-page{ min-width:34px; height:32px; border-radius:8px; border:2px solid rgba(255,255,255,.15); background:var(--panel-2); color:#cfe0ee; font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
 .tr-page:disabled{ border-style:dashed; color:#7b8f9f; cursor:default; }
@@ -7023,6 +7028,7 @@ const TradeText = (() => {
 async function tradeInit(root) {
   const pick = (id, label, opts) => `<label><span class="ss-label">${label}</span><select id="${id}" class="select-zen ss-select">${opts.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`;
   const chips = (field, list, icons) => list.map(([v, t]) => `<button class="sv-keep" type="button" data-trf="${field}" data-trv="${v}" aria-pressed="false">${icons ? `<img class="ss-ic-sm" src="${SS_ICONS[v]}" alt="">` : ''}${t}</button>`).join('');
+  const choice = (field, label, opts) => `<div class="ad-pick" role="group" aria-label="${label}" data-trpick="${field}"><span class="ss-label">${label}</span><div class="segmented">${opts.map(([v, t]) => `<button class="seg-btn" type="button" data-trview="${v}" aria-pressed="false">${t}</button>`).join('')}</div></div>`;
   root.innerHTML = `
     <h2 class="title tab-title">Trading Helper</h2>
 
@@ -7116,6 +7122,7 @@ async function tradeInit(root) {
 
       <details class="card sec-fold" data-how="trade-list"${howOpen('trade-list')}>
         <summary><span class="panel-title" id="trListTitle"></span><span class="badge" id="trCount"></span></summary>
+        <div class="tr-views" id="trViews">${choice('layout', 'View Layout', [['rows', 'Rows'], ['grid', 'Grid']])}${choice('detail', 'Grid Style', [['compact', 'Compact'], ['detailed', 'Detailed']])}</div>
         <div id="trResults"></div>
       </details>
 
@@ -7136,7 +7143,7 @@ function createTrade(X) {
   const COLS = 8, ROWS = 3;
   const blankFilter = () => ({ find: '', secs: [], affixes: [], match: 'any', rank: 1, tier: 0, stone: 0, curse: '', cursePts: 3, stoneCurse: 10, sort: 'points', equipped: false });
   const PICKS = { trMatch: 'match', trRank: 'rank', trTier: 'tier', trStone: 'stone', trCurse: 'curse', trCursePts: 'cursePts', trStoneCurse: 'stoneCurse', trSort: 'sort' };
-  const T = S.settings.trade = Object.assign({ mode: '', total: 0, names: [], text: '', shots: [], split: true, folded: [], hidden: { buy: [], sell: [] } }, S.settings.trade || {});
+  const T = S.settings.trade = Object.assign({ mode: '', total: 0, names: [], text: '', shots: [], split: true, folded: [], layout: 'rows', detail: 'compact', hidden: { buy: [], sell: [] } }, S.settings.trade || {});
   T.filters = { buy: { ...blankFilter(), ...(T.filters || {}).buy }, sell: { ...blankFilter(), ...(T.filters || {}).sell } };
   const filter = () => T.filters[T.mode];
   let seen = null, openPage = null, posts = [], needsHTML = '';
@@ -7229,15 +7236,26 @@ function createTrade(X) {
   // ---------- showing it ----------
   const colour = (e, v) => v.lo === null ? '' : TradeText.isGlyph(e.sec) ? ['', 'green', 'blue', 'purple'][v.lo] : Object.keys(SS_SOUL_RANGE).find(c => v.lo >= SS_SOUL_RANGE[c][0] && v.lo <= SS_SOUL_RANGE[c][1]);
   const chip = (e, v) => v.lo === null ? (e.sec === 'raw' ? '' : ptsChip('', '?')) : ptsChip(colour(e, v), v.lo === v.hi ? v.lo : `${v.lo}–${v.hi}`);
-  function row(g) {
-    const { e } = g, tierCol = Object.keys(SS_TIERS).find(c => SS_TIERS[c].v === e.tier);
-    const cells = e.sec === 'other' ? [`<div class="ss-line tr-wide"><span>${esc(e.name)}</span></div>`]
+  function cellsOf({ e }) {
+    const tierCol = Object.keys(SS_TIERS).find(c => SS_TIERS[c].v === e.tier);
+    return e.sec === 'other' ? [`<div class="ss-line tr-wide"><span>${esc(e.name)}</span></div>`]
       : [0, 1, 2].map(i => e.aff[i] ? `<div class="ss-line">${icon(e.aff[i].name, 'ss-ic-sm')}${chip(e, e.aff[i])}<span>${esc(e.aff[i].name)}</span></div>`
         : i === 2 && e.tier ? `<div class="ss-line"><span class="ss-dot" style="--c:${SS_HEX[tierCol]}"></span><span>${SS_TIERS[tierCol].n}</span></div>` : '<div class="tr-gap"></div>')
         .concat(e.curse ? `<div class="ss-line ss-curse">${curseIcon(e.curse.name, 'ss-ic-sm')}${chip(e, e.curse)}<span>${esc(e.curse.name)} curse</span></div>` : '<div class="tr-gap"></div>');
+  }
+  const hideButton = (g) => `<button class="btn btn-ghost ss-xs" type="button" data-trhide="${esc(g.key)}" aria-label="Hide ${esc(TradeText.line(g.e))}">Hide</button>`;
+  const count = (g) => g.n > 1 ? `<span class="gl-count">×${g.n}</span>` : '';
+  const shortAt = (at) => at.replace(/^Page (\d+)/, 'P$1').replace(/ · row (\d+), slot (\d+)$/, ' R$1 C$2');
+  function card(g) {
+    const small = T.detail === 'compact', line = esc(TradeText.line(g.e));
+    return `<div class="tr-card${small ? ' is-small' : ''}"><img class="ss-thumb" src="${g.thumb}" alt="${small ? line : ''}"${small ? ` title="${line}"` : ''}>${small ? '' : `<div class="tr-stats">${cellsOf(g).filter(c => !c.includes('tr-gap')).join('')}</div>`}
+      <div class="tr-at">${count(g)}${g.at.map(a => `<span title="${esc(a)}">${esc(shortAt(a))}</span>`).join('')}</div>${hideButton(g)}</div>`;
+  }
+  function row(g) {
+    const cells = cellsOf(g);
     return `<div class="tr-row">${g.thumb ? `<img class="ss-thumb" src="${g.thumb}" alt="">` : '<span class="ss-thumb tr-noimg">Text</span>'}${cells.join('')}
-      <div class="ss-where">${g.n > 1 ? `<span class="gl-count">×${g.n}</span>` : ''}${g.src ? '<span class="ss-flag">Interpreted</span>' : ''}${g.unsure ? '<span class="ss-flag">Check Picture</span>' : ''}${g.at.filter(Boolean).map(esc).join(', ')}</div>
-      <button class="btn btn-ghost ss-xs" type="button" data-trhide="${esc(g.key)}" aria-label="Hide ${esc(TradeText.line(e))}">Hide</button>${g.src ? `<div class="tr-src">“${esc(g.src)}”</div>` : ''}</div>`;
+      <div class="ss-where">${count(g)}${g.src ? '<span class="ss-flag">Interpreted</span>' : ''}${g.unsure ? '<span class="ss-flag">Check Picture</span>' : ''}${g.at.filter(Boolean).map(esc).join(', ')}</div>
+      ${hideButton(g)}${g.src ? `<div class="tr-src">“${esc(g.src)}”</div>` : ''}</div>`;
   }
   function renderFilters() {
     const f = filter(); if (!f) return;
@@ -7268,12 +7286,15 @@ function createTrade(X) {
     }
     const total = list.reduce((n, x) => n + x.n, 0), shown = sections.reduce((n, s) => n + s.n, 0);
     noteFolds();
+    const grid = sell && T.layout === 'grid';
+    $('trViews').hidden = !sell; root.querySelector('[data-trpick="detail"]').hidden = !grid;
+    root.querySelectorAll('[data-trview]').forEach(b => { const is = T[b.closest('[data-trpick]').dataset.trpick] === b.dataset.trview; b.classList.toggle('active', is); b.setAttribute('aria-pressed', is); });
     $('trListTitle').textContent = sell ? 'Items to Sell' : 'Items for Sale';
     $('trCount').textContent = total ? `${shown} of ${plural(total, 'item')}` : '';
     $('trResults').innerHTML = (sell ? X.repeatedPages().map(([a, b]) => `<div class="ss-note"><strong>Page ${a} and Page ${b} look like the same page.</strong> Remove one under <strong>Your Items</strong>, or its items will be counted twice.</div>`).join('') : '')
       + (waiting ? `<div class="ss-note">${plural(waiting, 'item')} left out until you finish ${waiting === 1 ? 'it' : 'them'} under <strong>Scanned Inventory</strong>.</div>` : '')
       + (hiddenN ? `<div class="ss-note">${plural(hiddenN, 'item')} hidden. <button class="btn btn-ghost ss-xs" type="button" data-trshow>Show All</button></div>` : '')
-      + (sections.map(s => `<details class="tr-sec" data-trsec="${s.sec}"${T.folded.includes(s.sec) ? '' : ' open'}><summary class="sub-title">${TradeText.TITLE[s.sec]} (${s.n})</summary><div class="gl-rows">${s.groups.map(row).join('')}</div></details>`).join('')
+      + (sections.map(s => `<details class="tr-sec" data-trsec="${s.sec}"${T.folded.includes(s.sec) ? '' : ' open'}><summary class="sub-title">${TradeText.TITLE[s.sec]} (${s.n})</summary><div class="${grid ? `tr-cards is-${T.detail}` : 'gl-rows'}">${s.groups.map(grid ? card : row).join('')}</div></details>`).join('')
         || `<div class="ss-empty">${total ? 'No items match these filters.' : sell ? 'Items you scan appear here.' : 'Items from the posts you add appear here.'}</div>`);
     $('trPostCard').hidden = !sell;
     if (!sell) return;
@@ -7424,7 +7445,8 @@ function createTrade(X) {
     if (d.copy) return void copy(b);
     if (d.troff) return teach(d.troff, '');
     if (d.trkind) return teachKind(d.for, d.trkind);
-    if (d.trhide) T.hidden[T.mode].push(d.trhide);
+    if (d.trview) T[b.closest('[data-trpick]').dataset.trpick] = d.trview;
+    else if (d.trhide) T.hidden[T.mode].push(d.trhide);
     else if (d.trshow !== undefined) T.hidden[T.mode] = [];
     else if (d.trf) f[d.trf] = f[d.trf].includes(d.trv) ? f[d.trf].filter(x => x !== d.trv) : f[d.trf].concat(d.trv);
     else if (d.trshot) T.shots = T.shots.filter(s => s.id !== d.trshot);
