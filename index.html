@@ -636,17 +636,46 @@ body:not(.reader-on) .scan-live, body.reader-on .scan-idle, body.reader-on .shot
 .ad-dia i.w{ background:#49D08C; } .ad-dia i.f{ background:var(--red); }
 .ad-pick{ display:flex; align-items:center; gap:10px 12px; flex-wrap:wrap; } .ad-pick .ss-label{ margin:0; min-width:88px; } .ad-pick .seg-btn{ padding:7px 12px; font-size:13px; }
 .ad-colors-note{ color:#9eb6c8; font-size:13px; }
-#svResults > .sub-title, #glResults > .sub-title{ margin:16px 0 8px; }
+#svResults > .sub-title, #trResults > .sub-title, #trNeeds > .sub-title{ margin:16px 0 8px; }
 .gl-filters{ display:grid; gap:14px; }
-.gl-filters > .ss-row{ align-items:center; } #glActive:empty, #glPostInfo:empty, #glCount:empty{ display:none; }
+.gl-filters > .ss-row{ align-items:center; } #trActive:empty, #trPostInfo:empty, #trCount:empty, #trScanInfo:empty, #trBuyInfo:empty{ display:none; }
 .gl-rows{ display:grid; gap:4px; }
-.gl-row{ display:grid; grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) 112px 160px minmax(0,1fr); align-items:center; gap:4px 12px; padding:5px 10px 5px 6px; background:var(--panel-2); border:1px solid rgba(255,255,255,.06); border-radius:10px; }
-.gl-row .ss-thumb{ width:36px; height:36px; border-radius:6px; }
-.gl-row .ss-where{ color:#9eb6c8; }
 .gl-count{ background:var(--blue); color:#041a16; border-radius:6px; padding:0 6px; }
 .gl-post{ margin:10px 0 0; padding:12px; max-height:320px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--panel-2); border:1px solid rgba(255,255,255,.08); border-radius:12px; color:#cfe0ee; font:13px/1.5 ui-monospace,Menlo,Consolas,monospace; }
 .gl-msg{ margin-top:14px; } .gl-msg .ss-row{ justify-content:space-between; }
-@media (max-width:760px){ .gl-row{ grid-template-columns:36px minmax(0,1fr) minmax(0,1fr); } .gl-row .ss-thumb{ grid-row:span 3; } .gl-row .ss-where{ grid-column:2 / -1; } }
+/* Trading Helper */
+#trBar:has(> .reader-bar[hidden]){ display:none; }
+.tr-ask{ display:flex; flex-wrap:wrap; align-items:center; gap:12px 18px; } .tr-ask .seg-btn{ min-width:110px; }
+.tr-row{ display:grid; grid-template-columns:36px repeat(3, minmax(0,1fr)) 160px minmax(0,1fr) auto; align-items:center; gap:4px 12px; padding:5px 10px 5px 6px; background:var(--panel-2); border:1px solid rgba(255,255,255,.06); border-radius:10px; }
+.tr-row .ss-thumb{ width:36px; height:36px; border-radius:6px; } .tr-row .ss-where{ color:#9eb6c8; }
+.tr-wide{ grid-column:2 / 6; } .tr-src{ grid-column:2 / -1; color:#9eb6c8; font-size:12px; overflow-wrap:anywhere; }
+.tr-noimg{ display:grid; place-items:center; background:rgba(255,255,255,.05); color:#9eb6c8; font-size:11px; font-weight:700; }
+.tr-text, .tr-find, .tr-name{ box-sizing:border-box; border:1px solid rgba(255,255,255,.15); background:#0a1412; color:#EAF2F8; border-radius:10px; padding:9px 12px; font:inherit; font-size:14px; }
+.tr-text, .tr-find{ width:100%; } .tr-text{ resize:vertical; line-height:1.5; } .tr-name{ width:170px; padding:6px 10px; }
+.tr-text:focus-visible, .tr-find:focus-visible, .tr-name:focus-visible, .tr-sq:focus-visible{ outline:2px solid var(--blue); outline-offset:1px; }
+.tr-pics{ margin:10px 0; } .tr-pics .hint{ flex:1 1 220px; margin:0; text-align:left; } .tr-drop{ outline:2px dashed var(--blue); outline-offset:-6px; }
+#trShots{ display:flex; flex-wrap:wrap; gap:8px; } .tr-skipped{ color:#9eb6c8; font-size:13px; line-height:1.6; overflow-wrap:anywhere; }
+.tr-prompt{ padding:12px 14px; border-radius:12px; background:rgba(26,158,200,.1); border:1px solid var(--blue); color:#EAF2F8; line-height:1.5; } .tr-old{ display:block; margin-top:4px; color:#9eb6c8; font-size:13px; }
+#trEqWrap .onoff{ margin:0; }
+.tr-pages{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:12px 0; } .tr-pages:empty{ display:none; } .tr-pages .ss-label{ margin:0 4px 0 0; }
+.tr-page{ min-width:34px; height:32px; border-radius:8px; border:2px solid rgba(255,255,255,.15); background:var(--panel-2); color:#cfe0ee; font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
+.tr-page:disabled{ border-style:dashed; color:#7b8f9f; cursor:default; }
+.tr-page.is-ok{ border-color:#49D08C; } .tr-page.is-check{ border-color:#F1C40F; } .tr-page.is-unread{ border-color:#E74C3C; } .tr-page.is-open{ background:#21465a; }
+.tr-grid{ display:grid; grid-template-columns:repeat(8, minmax(0,1fr)); gap:6px; max-width:620px; }
+.tr-sq{ position:relative; aspect-ratio:1; padding:0; overflow:hidden; border:3px solid; border-radius:8px; background:#2a2a2a; cursor:pointer; }
+.tr-sq img{ display:block; width:100%; height:100%; }
+.tr-sq span{ position:absolute; inset:0; display:grid; place-items:center; color:#fff; font-size:clamp(14px, 3vw, 26px); font-weight:900; text-shadow:0 0 4px #000, 0 0 2px #000; }
+.tr-sq.is-ok{ border-color:#49D08C; } .tr-sq.is-ok span{ background:rgba(73,208,140,.38); }
+.tr-sq.is-check{ border-color:#F1C40F; } .tr-sq.is-check span{ background:rgba(241,196,15,.42); }
+.tr-sq.is-unread{ border-color:#E74C3C; } .tr-sq.is-unread span{ background:rgba(231,76,60,.45); }
+.tr-sq.is-off{ border-color:transparent; } .tr-sq.is-off img{ opacity:.3; }
+.tr-sq.is-empty{ border-color:transparent; background:#4b555f; cursor:default; }
+.tr-key{ display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:10px; font-size:13px; color:#cfe0ee; } .tr-key span::before{ content:''; display:inline-block; width:11px; height:11px; margin-right:6px; border-radius:3px; vertical-align:-1px; background:#4b555f; }
+.tr-key .is-ok::before{ background:#49D08C; } .tr-key .is-check::before{ background:#F1C40F; } .tr-key .is-unread::before{ background:#E74C3C; }
+#trNeeds .hint{ text-align:left; margin:0 0 8px; } .tr-reds{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap:8px; }
+.tr-red{ display:flex; gap:10px; align-items:flex-start; padding:8px; border:1px solid rgba(231,76,60,.5); border-radius:12px; background:var(--panel-2); } .tr-kinds{ margin-top:6px; align-items:center; } .tr-kinds .hint{ margin:0 !important; }
+@media (max-width:860px){ .tr-row{ grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) auto; } .tr-row .ss-thumb{ grid-row:span 3; } .tr-row .ss-line{ grid-column:span 1; } .tr-row .ss-line:nth-child(4){ grid-column:2; } .tr-row .tr-wide{ grid-column:2 / 4; } .tr-row .ss-where{ grid-column:2 / 4; } .tr-row .btn{ grid-column:4; grid-row:1; } .tr-gap{ display:none; } }
+@media (max-width:520px){ .tr-grid{ gap:3px; } .tr-sq{ border-width:2px; } }
 .ss-fold{ margin-top:12px; } .sv-item .ss-fold{ margin:6px 4px 4px; }
 .ss-fold > summary{ cursor:pointer; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#9eb6c8; margin-bottom:8px; }
 .ss-build .hint, .ss-settings .hint, #ssItemsCard .hint{ text-align:left; }
@@ -701,7 +730,7 @@ body:not(.reader-on) .scan-live, body.reader-on .scan-idle, body.reader-on .shot
           <button class="seg-btn" data-view="diamond" aria-pressed="false">Diamond EV</button>
           <button class="seg-btn" data-view="souls" aria-pressed="false">Soulstone Builds</button>
           <button class="seg-btn" data-view="salvage" aria-pressed="false">Salvage Affixes</button>
-          <button class="seg-btn" data-view="glyphs" aria-pressed="false">Glyph List</button>
+          <button class="seg-btn" data-view="trade" aria-pressed="false">Trading Helper</button>
           <button class="seg-btn" data-view="advisor" aria-pressed="false">Soulstone Enchanting</button>
         </nav>
       </div>
@@ -730,7 +759,7 @@ body:not(.reader-on) .scan-live, body.reader-on .scan-idle, body.reader-on .shot
         <a href="#" data-jump="diamond">Diamond EV</a>
         <a href="#" data-jump="souls">Soulstone Builds</a>
         <a href="#" data-jump="salvage">Salvage Affixes</a>
-        <a href="#" data-jump="glyphs">Glyph List</a>
+        <a href="#" data-jump="trade">Trading Helper</a>
         <a href="#" data-jump="advisor">Soulstone Enchanting</a>
       </div>
       <div>Your screen, screenshots and saved items stay in your browser. This page doesn't upload them.</div>
@@ -821,7 +850,7 @@ const Reader = (() => {
   }
   async function start() {
     if (asking) return;
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) { note('Screen capture is not available in this browser. Soulstone Builds, Salvage Affixes, Glyph List and Soulstone Enchanting can read screenshots instead.'); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) { note('Screen capture is not available in this browser. Soulstone Builds, Salvage Affixes, Trading Helper and Soulstone Enchanting can read screenshots instead.'); return; }
     asking = true; note('');
     let s;
     try { s = await navigator.mediaDevices.getDisplayMedia({ video: { displaySurface: 'window', frameRate: { ideal: 60, max: 60 }, width: { max: 4096 }, height: { max: 4096 }, cursor: 'never' }, audio: false }); }
@@ -4627,6 +4656,23 @@ const SSR = (() => {
       return (side(hLine, y, 1, x0, x1) + side(hLine, y + s - th, -1, x0, x1) + side(vLine, x, 1, y0, y1) + side(vLine, x + s - th, -1, y0, y1)) / 4;
     };
   }
+  // The inventory grid inside the game's picture, which starts at x, is w wide and ends at yEnd. Only its height varies.
+  function findInventory(img, x, w, yEnd) {
+    const u = w / 1170, s = Math.round(126 * u), rx = Math.max(0, Math.round(x)), rw = Math.min(img.width, Math.round(x + w)) - rx;
+    const ry = Math.max(0, Math.round(yEnd - w * 2.1)), rh = Math.min(img.height, Math.round(yEnd)) - ry, tall = 276 * u + s;
+    if (s < 20 || rh < tall) return null;
+    const ring = frameMap(img, rx, ry, rw, rh), step = Math.max(1, Math.round(s * 0.02)), left = x - rx + 39 * u;
+    let best = null;
+    for (let y = 0; y + tall <= rh; y += step) for (let dx = -2 * step; dx <= 2 * step; dx += step) {
+      let v = 0, n = 0;
+      for (const [r, c] of [[0, 0], [2, 7], [1, 3], [0, 7], [2, 0], [1, 5], [0, 4], [2, 2], [1, 0], [0, 2], [2, 5], [1, 7]]) {
+        v += ring(Math.round(left + dx + c * 138 * u), Math.round(y + r * 138 * u), s); n++;
+        if (n === 3 && best && v < best.v * 0.1) break;
+      }
+      if (n === 12 && (!best || v > best.v)) best = { v, x: left + dx, y };
+    }
+    return best && best.v / 12 >= 2 ? { x: rx + best.x, y: ry + best.y, w: 1092 * u, h: 402 * u } : null;
+  }
   const LAYOUT = {
     inv: { cols: 8, rows: 3, ratio: 138 / 126, lo: 1.06, hi: 1.14 },
     eq: { cols: 4, rows: 1, ratio: 285 / 144, lo: 1.75, hi: 2.6 },    // tiles sit inside wider cards
@@ -4780,7 +4826,7 @@ const SSR = (() => {
     return best;
   }
 
-  return { nccBest, glyphVec, textGlyphs, plainSlots, fitSlots, slotsBox, occupied, GW, GH, readCardNumbers, N, CS, CENS, TS, CTS, detectTiles, cornerColours, normTile, cornerCrop, centreCrop, innerOf, rank, spread, hsvName };
+  return { nccBest, glyphVec, textGlyphs, plainSlots, fitSlots, findInventory, slotsBox, occupied, GW, GH, readCardNumbers, N, CS, CENS, TS, CTS, detectTiles, cornerColours, normTile, cornerCrop, centreCrop, innerOf, rank, spread, hsvName };
 })();
 
 // === souls/engine ===
@@ -4927,7 +4973,7 @@ const SS_PRESETS = [
 
 let soulsApp = null;
 
-// the screen reader and scanned items, shared by Soulstone Builds, Salvage Affixes and Glyph List
+// the screen reader and scanned items, shared by Soulstone Builds, Salvage Affixes and Trading Helper
 const ssReaderCards = () => `<details class="card sec-fold" id="ssScanCard" open>
       <summary><span class="panel-title">Additional SR Controls</span><span class="badge" id="ssSrc">No screen yet</span></summary>
       <div class="ss-row">
@@ -5089,76 +5135,13 @@ async function salvageInit(root) {
   if (created) soulsApp = created;
 }
 
-async function glyphListInit(root) {
-  const pick = (id, label, opts) => `<label><span class="ss-label">${label}</span><select id="${id}" class="select-zen ss-select">${opts.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`;
-  const chips = (field, names, icons) => names.map(n => `<button class="sv-keep" type="button" data-glf="${field}" data-glv="${n}" aria-pressed="false">${icons ? `<img class="ss-ic-sm" src="${SS_ICONS[n]}" alt="">` : ''}${n}</button>`).join('');
-  root.innerHTML = `
-    <h2 class="title tab-title">Glyph List</h2>
-
-    <details class="card sec-fold how-to" data-how="glyphs"${howOpen('glyphs')}>
-      <summary><span class="panel-title">How to Use</span></summary>
-      <ol>
-        <li>Open the <strong>Gear</strong> screen in the game.</li>
-        <li>Add every inventory page. Use <strong>Open Screenshots</strong>, paste or drop them in, or press <strong>Capture Window</strong> under the tabs and then <strong>Add This Screen</strong> on each page. Pages you added in <strong>Soulstone Builds</strong> or <strong>Salvage Affixes</strong> are already here.</li>
-        <li>Under <strong>Filters</strong>, choose which glyphs to list. With nothing chosen, every glyph is listed.</li>
-        <li>Under <strong>Copy for a Post</strong>, press <strong>Copy</strong> and paste the text into Discord, Reddit or a forum.</li>
-      </ol>
-      <div class="sub-title">Reading the List</div>
-      <ul>
-        <li>Numbers after an affix or curse are its points, from 1 to 3.</li>
-        <li>Identical glyphs share one line, marked ×2, ×3 and so on.</li>
-        <li>Glyphs marked <strong>Check</strong> are left out until you confirm them under <strong>Your Items</strong>.</li>
-      </ul>
-    </details>
-
-    ${ssReaderCards()}
-
-    <details class="card sec-fold" id="glFilterCard" open>
-      <summary><span class="panel-title">Filters</span><span class="badge" id="glActive"></span></summary>
-      <div class="gl-filters">
-        <div><div class="ss-label">Glyph type</div><div class="ss-row ss-tight">${chips('types', SS_STATS)}</div></div>
-        <div><div class="ss-label">Affixes</div><div class="ss-row ss-tight">${chips('affixes', SS_AFFIXES, true)}</div></div>
-        <div class="ss-grid2">
-          ${pick('glMatch', 'Match', [['any', 'Any chosen affix'], ['all', 'Only chosen affixes']])}
-          ${pick('glRank', 'Affix points', [[1, 'Any'], [2, '2 or more'], [3, '3']])}
-          ${pick('glTier', 'Stat tier', [[1, 'Any'], [2, 'Rare or better'], [3, 'Epic or better'], [4, 'Legendary']])}
-          ${pick('glCurse', 'Curse', [['', 'Any'], ...SSE.CURSES.map(c => [c, c])])}
-          ${pick('glCursePts', 'Curse points', [[3, 'Any'], [2, '2 or less'], [1, '1']])}
-          ${pick('glSort', 'Sort by', [['points', 'Affix points'], ['name', 'Affix name'], ['tier', 'Stat tier'], ['curse', 'Lowest curse']])}
-        </div>
-        <div class="ss-row">${onOff('glEquipped', 'Include equipped')}<button class="btn btn-ghost ss-sm" id="glReset" type="button">Clear Filters</button></div>
-      </div>
-    </details>
-
-    <section class="card">
-      <div class="sec-head">
-        <div class="panel-title">Glyphs</div>
-        <span class="badge" id="glCount"></span>
-      </div>
-      <div id="glResults"></div>
-    </section>
-
-    <section class="card">
-      <div class="sec-head">
-        <div class="panel-title">Copy for a Post</div>
-        <span class="badge" id="glPostInfo"></span>
-      </div>
-      ${onOff('glSplit', 'Split for Discord')}
-      <div class="hint" style="text-align:left">Discord allows 2,000 characters in a message, so a long list is split into several.</div>
-      <div id="glPost"></div>
-    </section>
-  `;
-  const created = await createSoulsApp(root, 'glyphs');
-  if (created) soulsApp = created;
-}
-
 function soulsDestroy() {
   try { soulsApp && soulsApp.destroy(); } catch (e) { console.warn('Soulstone Builds destroy error:', e); }
   soulsApp = null;
 }
 
 async function createSoulsApp(root, tool = 'souls') {
-  const runTool = () => (tool === 'salvage' ? runSalvage : tool === 'glyphs' ? runGlyphList : runBuilds)();
+  const runTool = () => (tool === 'salvage' ? runSalvage : trade ? trade.render : runBuilds)();
   const page = root.firstElementChild;
   const $ = (id) => document.getElementById(id);
   const cleanups = [];
@@ -5167,12 +5150,11 @@ async function createSoulsApp(root, tool = 'souls') {
   const icon = (name, cls = 'ss-ic') => SS_ICONS[name] ? `<img class="${cls}" src="${SS_ICONS[name]}" alt="">` : '';
   const curseIcon = (name, cls = 'ss-ic') => SS_CURSE_ICONS[name] ? `<img class="${cls}" src="${SS_CURSE_ICONS[name]}" alt="">` : '';
   const uid = () => Math.random().toString(36).slice(2, 10);
-  let alive = true;
+  let alive = true, trade = null;
 
   // ---------- state ----------
-  const blankList = () => ({ types: [], affixes: [], match: 'any', rank: 1, tier: 1, curse: '', cursePts: 3, sort: 'points', equipped: true, split: true });
   const blank = () => ({ v: 1, pages: [], equipped: [], soulValues: {}, areas: {}, learned: { aff: [], curse: [], centre: [] },
-    settings: { priority: [], mode: 'priority', stat: 'Any', glyphSlots: 3, grimSlots: 1, grimoires: [], salvageBy: 'outclassed', salvageCopies: 3, keepAffixes: [], list: blankList() } });
+    settings: { priority: [], mode: 'priority', stat: 'Any', glyphSlots: 3, grimSlots: 1, grimoires: [], salvageBy: 'outclassed', salvageCopies: 3, keepAffixes: [] } });
   let S = blank();
   try { const raw = localStorage.getItem(SS_KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch {}
   S.settings = Object.assign(blank().settings, S.settings || {});
@@ -5181,7 +5163,7 @@ async function createSoulsApp(root, tool = 'souls') {
   const pagePreview = new Map();   // page id -> data URL of the last read of that page (this session)
   let rescanId = null;
   const save = () => { try { localStorage.setItem(SS_KEY, JSON.stringify(S)); } catch (e) { console.warn('Could not save Soulstone Builds data', e); } };
-  const session = new Map();   // item id -> {nt, corners} for items read this session (used for learning)
+  const session = new Map();   // item id -> {nt, corners} or, for an unknown item, {nt, cols, soft} for items read this session (used for learning)
   let unknown = [];            // tiles that look like glyphs/soulstones but have unfamiliar centre art
 
   // ---------- templates ----------
@@ -5330,10 +5312,24 @@ async function createSoulsApp(root, tool = 'souls') {
     const img = cv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, cv.width, cv.height);
     return { img, tiles: SSR.detectTiles(img) };
   }
+  // The inventory box in pixels: the drawn one or, in Trading Helper, the one found on the Gear screen.
+  let located = {};
+  function invBox(cv, img) {
+    if (S.areas.inv) return areaPx(S.areas.inv, cv.width, cv.height);
+    if (!trade) return null;
+    if (located.img === img) return located.box;
+    const bar = GameScreen.read(cv, cv.width, cv.height), at = bar ? { x: bar.x, w: bar.w, end: bar.y } : { x: 0, w: cv.width, end: cv.height };
+    let box = bar && bar.tab !== 'Gear' ? null : SSR.findInventory(img, at.x, at.w, at.end);
+    const fit = box && SSR.fitSlots(img, box, 'inv');
+    box = fit && readPageNo(img, SSR.slotsBox(fit)) ? SSR.slotsBox(fit) : null;   // the page number above it proves it's the inventory
+    located = { img, box };
+    return box;
+  }
   // cheap fingerprint of what is on screen: tile positions, frame colours and a coarse look at each tile
   function fingerprint(cv, pre) {
-    if (S.areas.inv) {   // coarse look at the inventory box
-      const b = areaPx(S.areas.inv, cv.width, cv.height), c = document.createElement('canvas'); c.width = 32; c.height = 12;
+    const b = invBox(cv, pre.img);
+    if (b) {   // coarse look at the inventory box
+      const c = document.createElement('canvas'); c.width = 32; c.height = 12;
       const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(cv, b.x, b.y, b.w, b.h, 0, 0, 32, 12);
       const d = x.getImageData(0, 0, 32, 12).data; let s = ''; for (let i = 0; i < d.length; i += 4) s += ((d[i] >> 5) << 6 | (d[i + 1] >> 5) << 3 | d[i + 2] >> 5).toString(36);
       return s;
@@ -5346,10 +5342,11 @@ async function createSoulsApp(root, tool = 'souls') {
   }
   function readViewerCard(cv, img, t, rows) {
     const nt = SSR.normTile(cv, t), k = kindOf(matchCentre(nt));
+    if (trade && k && k.kind === 'glyph') { const it = buildItem('glyph', nt, SSR.cornerColours(img, t), thumb(cv, t)); it.stat = k.stat; return { kind: 'glyph', item: it }; }
     if (!k || k.kind !== 'soulstone') return { kind: k ? k.kind : null };
     const cols = SSR.cornerColours(img, t), it = buildItem('soulstone', nt, cols, thumb(cv, t));
     it.sig = itemSig(it);
-    if (it.unrolled) return { kind: 'soulstone', unrolled: true };
+    if (it.unrolled) return { kind: 'soulstone', unrolled: true, item: it };
     const parts = it.aff.map(a => a.col).concat(it.curse ? [it.curse.col] : []);
     const vals = []; let ri = 0;
     for (const col of parts) {
@@ -5369,7 +5366,7 @@ async function createSoulsApp(root, tool = 'souls') {
   function processTile(cv, img, t, equipped, res, slot) {
     softMode = t.s < 90;
     const nt = SSR.normTile(cv, t);
-    const cols = SSR.cornerColours(img, t);
+    const cols = t.cols = SSR.cornerColours(img, t);
     let label = matchCentre(nt, slot ? 24 : OK_D), k = kindOf(label);
     if (k && k.kind !== 'ignore') {
       const it = buildItem(k.kind, nt, cols, thumb(cv, t));
@@ -5377,6 +5374,7 @@ async function createSoulsApp(root, tool = 'souls') {
       if (slot && slot.row !== undefined) it.slot = { row: slot.row + 1, col: slot.col + 1 };
       if (slot && slot.area === 'eq') it.eqCol = slot.col;
       it.sig = itemSig(it);
+      t.item = it;
       if (it.unrolled) { res.skipped++; return 'unrolled'; }
       (equipped ? res.equipped : res.inventory).push(it);
       return it.check ? 'check' : 'ok';
@@ -5391,10 +5389,14 @@ async function createSoulsApp(root, tool = 'souls') {
     // a coloured frame we could not read at all is worth pointing out
     return slot && Object.values(cols).some(c => c && c !== 'white') ? 'unread' : 'skip';
   }
-  function readScreen(cv, pre) {
+  // `loose` ignores the boxes drawn on this player's own screen
+  function readScreen(cv, pre, loose) {
     const { img, tiles: found } = pre || scanTiles(cv);
-    const res = { tiles: [], equipped: [], inventory: [], unknown: [], viewer: [], skipped: 0, unread: 0, area: false };
-    const inv = areaPx(S.areas.inv, cv.width, cv.height), eq = areaPx(S.areas.eq, cv.width, cv.height);
+    const res = { tiles: [], equipped: [], inventory: [], unknown: [], viewer: [], extra: [], skipped: 0, unread: 0, area: false };
+    const own = S.areas; if (loose) S.areas = {};
+    const inv = invBox(cv, img), eq = areaPx(S.areas.eq, cv.width, cv.height);
+    S.areas = own; res.inv = inv;
+    const settle = (t, st) => (trade ? trade.slot(cv, t, st, res) : st);
     if (inv) {
       res.area = true;
       const fit = SSR.fitSlots(img, inv, 'inv'), slots = fit || SSR.plainSlots(inv, 'inv');
@@ -5403,7 +5405,7 @@ async function createSoulsApp(root, tool = 'souls') {
       for (const t of slots) {
         if (!SSR.occupied(img, t)) { res.tiles.push({ t, status: 'empty' }); continue; }
         const st = processTile(cv, img, t, false, res, t); if (st === 'unread') res.unread++;
-        res.tiles.push({ t, status: st });
+        res.tiles.push({ t, status: settle(t, st) });
       }
     }
     if (eq) {
@@ -5435,7 +5437,8 @@ async function createSoulsApp(root, tool = 'souls') {
       const equipped = t.s > split;
       if (equipped && eq) { res.tiles.push({ t, status: 'skip' }); continue; }    // the equipped box already covers these
       if (!equipped && inv) { res.tiles.push({ t, status: 'skip' }); continue; }  // and the inventory box these
-      res.tiles.push({ t, status: processTile(cv, img, t, equipped, res, null) });
+      const st = processTile(cv, img, t, equipped, res, null);
+      res.tiles.push({ t, status: equipped ? st : settle(t, st) });
     }
     return res;
   }
@@ -5444,7 +5447,7 @@ async function createSoulsApp(root, tool = 'souls') {
   const pageSig = (items) => items.map(i => i.sig).join('#');
   // a small picture of the inventory area with each slot's status, kept for the page list
   function makePreview(cv, res) {
-    const box = areaPx(S.areas.inv, cv.width, cv.height) || (() => {
+    const box = res.inv || (() => {
       const inv = res.tiles.filter(x => x.status !== 'skip' && !x.t.eq); if (!inv.length) return null;
       const x0 = Math.min(...inv.map(x => x.t.x)), y0 = Math.min(...inv.map(x => x.t.y)), x1 = Math.max(...inv.map(x => x.t.x + x.t.s)), y1 = Math.max(...inv.map(x => x.t.y + x.t.s));
       return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
@@ -5475,7 +5478,7 @@ async function createSoulsApp(root, tool = 'souls') {
     let page = null;
     // an Inventory Viewer screen only supplies exact points: its small grid repeats a Gear page,
     // and the selection ring around the tapped item hides that item's real border colours
-    if (res.viewer.length) { res.inventory = []; res.equipped = []; res.unknown = []; }
+    if (res.viewer.length) { res.inventory = []; res.equipped = []; res.unknown = []; res.extra = []; }
     if (res.equipped.length) {
       const missed = res.tiles.filter(x => x.t.area === 'eq' && (x.status === 'unread' || x.status === 'unknown')).map(x => x.t.col);
       const kept = S.equipped.filter(it => missed.includes(it.eqCol));
@@ -5509,12 +5512,12 @@ async function createSoulsApp(root, tool = 'souls') {
       page.items = [...bySlot.values()].sort((a, b) => a.slot.row - b.slot.row || a.slot.col - b.slot.col);
       page.sig = pageSig(page.items);
       msg.push(byNo ? `Page ${page.n} updated: ${countKinds(page.items)}${added ? ` (${added} new)` : ''}` : `Page ${page.n}: ${countKinds(page.items)}`);
-    } else if (rescan && (res.inventory.length || res.unknown.length)) {
+    } else if (rescan && (res.inventory.length || res.unknown.length || res.extra.length)) {
       const before = rescan.items.length;
       rescan.items = res.inventory; rescan.sig = pageSig(res.inventory); page = rescan;
       msg.push(`Page ${rescan.n} rescanned: ${countKinds(res.inventory)} (was ${before} item${before === 1 ? '' : 's'})`);
       rescanId = null; renderRescan();
-    } else if (res.inventory.length || res.unknown.some(u => !u.equipped)) {
+    } else if (res.inventory.length || res.extra.length || res.unknown.some(u => !u.equipped)) {
       const sig = pageSig(res.inventory);
       const dup = sig && S.pages.find(p => p.sig === sig);
       if (dup) { page = dup; msg.push(`Page ${dup.n} was already added`); }
@@ -5524,12 +5527,13 @@ async function createSoulsApp(root, tool = 'souls') {
         msg.push(`Page ${page.n}: ${countKinds(res.inventory)}`);
       }
     }
+    if (page && trade) trade.keep(page, res);
     for (const u of res.unknown) { u.pageId = page ? page.id : null; unknown.push(u); }
     if (page && res.preview) pagePreview.set(page.id, res.preview);
     if (res.eqMissing && !res.viewer.length) msg.push('the equipped row was not found in its box; scroll so your soulstone and 3 glyphs are inside it, or redraw it');
     if (res.area && !res.pageNo && (res.inventory.length || res.unknown.length)) msg.push('the page number above the inventory could not be read, so this was added as a new page (check the inventory box)');
     if (res.tileSize && res.tileSize < 56) msg.push(`the tiles are small in this capture (${res.tileSize} px); making the iPhone Mirroring window bigger reads more reliably`);
-    if (res.unread) msg.push(`${res.unread} slot${res.unread > 1 ? 's' : ''} with an item could not be read (red in the preview); try Rescan, a larger mirroring window, or adjust the box`);
+    if (res.unread && !trade) msg.push(`${res.unread} slot${res.unread > 1 ? 's' : ''} with an item could not be read (red in the preview); try Rescan, a larger mirroring window, or adjust the box`);
     if (res.unknown.length) msg.push(`${res.unknown.length} new item type${res.unknown.length > 1 ? 's' : ''} to identify`);
     if (!res.tiles.length) msg.push('No items found. Make sure the inventory is on screen and not cut off');
     if (!msg.length) msg.push('nothing new on this screen');
@@ -5549,7 +5553,7 @@ async function createSoulsApp(root, tool = 'souls') {
   // see-through fill over each scanned tile: colour = result, grey = scanned but not a glyph/soulstone
   const STATUS_FILL = { ok: 'rgba(73,208,140,.42)', check: 'rgba(241,196,15,.45)', unknown: 'rgba(88,176,255,.42)', unread: 'rgba(231,76,60,.5)', unrolled: 'rgba(120,128,138,.6)', skip: 'rgba(120,128,138,.6)' };
   function paintTile(ctx, x, y, w, status) {
-    const f = STATUS_FILL[status];
+    const f = trade && status === 'empty' ? STATUS_FILL.skip : STATUS_FILL[status];
     if (f) { ctx.fillStyle = f; ctx.fillRect(x, y, w, w); }
     if (status === 'ok' || status === 'check' || status === 'unread' || status === 'unknown') {
       ctx.save(); ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(0,0,0,.55)'; ctx.lineWidth = Math.max(2, w * 0.05);
@@ -5563,7 +5567,7 @@ async function createSoulsApp(root, tool = 'souls') {
   function viewRegion() {
     const sw = shown.width, sh = shown.height;
     if ($('ssZoom').checked && !drag && !drawMode) {
-      const b = areaPx(S.areas.inv, sw, sh), e = areaPx(S.areas.eq, sw, sh);
+      const b = S.areas.inv ? areaPx(S.areas.inv, sw, sh) : located.show, e = areaPx(S.areas.eq, sw, sh);
       const bs = [b, e].filter(Boolean);
       if (bs.length) {
         const x0 = Math.min(...bs.map(q => q.x)), y0 = Math.min(...bs.map(q => q.y)), x1 = Math.max(...bs.map(q => q.x + q.w)), y1 = Math.max(...bs.map(q => q.y + q.h));
@@ -5619,13 +5623,13 @@ async function createSoulsApp(root, tool = 'souls') {
       vctx.strokeRect((t.x - r.x) * s - 2, (t.y - r.y) * s - 2, t.s * s + 4, t.s * s + 4);
       vctx.setLineDash([]);
     }
-    const inv = areaPx(drag && drag.which === 'inv' ? drag.box : S.areas.inv, shown.width, shown.height);
+    const inv = drag && drag.which === 'inv' || S.areas.inv ? areaPx(drag && drag.which === 'inv' ? drag.box : S.areas.inv, shown.width, shown.height) : located.show;
     const eq = areaPx(drag && drag.which === 'eq' ? drag.box : S.areas.eq, shown.width, shown.height);
     if (inv) drawArea(inv, 'inv');
     if (eq) drawArea(eq, 'eq');
   }
   function showCanvas(cv, tiles) {
-    shown = cv; shownTiles = tiles || [];
+    shown = cv; shownTiles = tiles || []; located.show = trade && located.box;
     $('ssEmpty').hidden = true; view.hidden = false; drawPreview();
   }
   function snapshot(srcEl, w, h) {
@@ -5701,7 +5705,7 @@ async function createSoulsApp(root, tool = 'souls') {
   function startReading(s) {
     note(''); stream = s; video.srcObject = s; video.play().catch(() => {});
     $('ssAddScreen').hidden = $('ssAutoWrap').hidden = false;
-    $('ssAuto').checked = !!Reader.keep.autoAdd;
+    $('ssAuto').checked = Reader.keep.autoAdd ?? !!trade;
     showSource($('ssSrc'), 'Live');
     if (!rafId) rafId = requestAnimationFrame(liveLoop);
     autoTimer = setInterval(() => {
@@ -5710,8 +5714,10 @@ async function createSoulsApp(root, tool = 'souls') {
       const pre = scanTiles(cv), fp = fingerprint(cv, pre);
       const steady = fp === lastPrint; lastPrint = fp;
       liveRead = { tiles: pre.tiles.map(t => ({ t, status: 'skip' })) };
-      const hasArea = !!(S.areas.inv || S.areas.eq);
+      const hasArea = !!(invBox(cv, pre.img) || S.areas.eq);
       if (hasArea) liveRead = readScreen(cv, pre);       // with a box set, show slot status live
+      located.show = trade && located.box;
+      if (trade) trade.saw(hasArea ? liveRead : {});
       if (!$('ssAuto').checked || !steady || (addedPrints.has(fp) && !rescanId) || (!pre.tiles.length && !hasArea)) return;
       addedPrints.add(fp);                       // read each settled screen once
       const res = liveRead && liveRead.tiles && hasArea ? liveRead : readScreen(cv, pre);
@@ -5719,7 +5725,7 @@ async function createSoulsApp(root, tool = 'souls') {
       const sig = pageSig(res.inventory);
       if (!rescanId && !res.pageNo && sig && S.pages.some(p => p.sig === sig)) return;
       if (res.area && !res.pageNo && !rescanId && !res.viewer.length) { liveRead = res; return; }   // wait for a frame where the page number reads
-      if (!sig && !res.unknown.length && !res.viewer.some(c => c.sig)) return;   // nothing useful on this screen
+      if (!sig && !res.unknown.length && !res.viewer.some(c => c.sig) && !(trade && res.area && res.pageNo)) return;   // nothing useful on this screen
       addRead(res, rescanId ? 'Rescanned automatically' : 'Added automatically', cv);
     }, 700);
   }
@@ -5727,6 +5733,7 @@ async function createSoulsApp(root, tool = 'souls') {
     stream = null; clearInterval(autoTimer); autoTimer = 0; liveRead = null;
     video.srcObject = null;
     $('ssAddScreen').hidden = $('ssAutoWrap').hidden = true;
+    if (trade) trade.saw(null);
     if ($('ssSrc').textContent === 'Live') showSource($('ssSrc'), shown ? 'Last frame' : 'No screen yet');
   }
 
@@ -5779,6 +5786,7 @@ async function createSoulsApp(root, tool = 'souls') {
   // Your Items and Build Settings stay folded until something is scanned; after that the user decides
   let hadItems = false;
   function foldSections() {
+    if (trade) return;
     const has = !!(S.equipped.length || S.pages.length || unknown.length);
     if (has === hadItems) return;
     hadItems = has; $('ssItemsCard').open = has; if (tool === 'souls') $('ssSettingsCard').open = has;
@@ -5803,7 +5811,7 @@ async function createSoulsApp(root, tool = 'souls') {
       <button class="ss-x" data-pdel="${p.id}" type="button" aria-label="Remove page ${p.n}">×</button></span>`).join('')}</div>
       ${openPreview && pagePreview.has(openPreview) ? `<div class="ss-pprev"><img src="${pagePreview.get(openPreview)}" alt="Last read of this page"><div class="hint">Green ✓ = read, yellow ? = check, red ✕ = has an item but could not be read, grey = scanned but not a glyph or soulstone, dashed = empty. Press Rescan to read this page again.</div></div>` : ''}` : '';
     // soulstones first (they need points), then glyphs
-    const stones = tool !== 'souls' ? [] : items.filter(x => x.it.kind === 'soulstone'), glyphs = items.filter(x => x.it.kind === 'glyph');
+    const stones = tool === 'salvage' ? [] : items.filter(x => x.it.kind === 'soulstone'), glyphs = items.filter(x => x.it.kind === 'glyph');
     $('ssItems').innerHTML = items.length ? `
       ${stones.length ? `<div class="ss-label">Soulstones: exact points (0–10). Type them, or add an Inventory Viewer screenshot</div><div class="ss-items">${stones.map(x => itemCard(x.it, x.where, { inputs: true, click: true })).join('')}</div>` : ''}
       ${glyphs.filter(x => x.it.check).length ? `<div class="ss-label" style="margin-top:12px">Glyphs to check</div><div class="ss-items">${glyphs.filter(x => x.it.check).map(x => itemCard(x.it, x.where, { click: true })).join('')}</div>` : ''}
@@ -5811,10 +5819,10 @@ async function createSoulsApp(root, tool = 'souls') {
       <div id="ssEditor"></div>` : '<div class="ss-empty">Scanned glyphs and soulstones appear here.</div>';
     if (editing) openEditor(editing);
   }
-  function findItem(id) { for (const x of allItems()) if (x.it.id === id) return x; return null; }
+  function findItem(id) { for (const x of allItems().concat(trade ? trade.extras() : [])) if (x.it.id === id) return x; return null; }
   function openEditor(id) {
     const x = findItem(id); const host = $('ssEditor'); if (!x || !host) { editing = null; return; }
-    editing = id; const it = x.it;
+    editing = id; const it = x.it; if (trade) $('ssItemsCard').open = true;
     const affSel = (i, a) => `<select class="select-zen ss-select" data-ef="aff${i}">${SS_AFFIXES.map(n => `<option${n === a.name ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
     const ptsSel = (key, v) => `<select class="select-zen ss-select ss-narrow" data-ef="${key}">${[1, 2, 3].map(n => `<option${n === v ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
     const curseSel = `<select class="select-zen ss-select" data-ef="curse">${SSE.CURSES.map(n => `<option${it.curse && n === it.curse.name ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
@@ -5859,7 +5867,8 @@ async function createSoulsApp(root, tool = 'souls') {
   }
   function removeItem(id) {
     const x = findItem(id); if (!x) return;
-    if (x.page) { x.page.items = x.page.items.filter(i => i.id !== id); x.page.sig = pageSig(x.page.items); }
+    if (x.extra) x.page.extra = x.page.extra.filter(i => i.id !== id);
+    else if (x.page) { x.page.items = x.page.items.filter(i => i.id !== id); x.page.sig = pageSig(x.page.items); }
     else S.equipped = S.equipped.filter(i => i.id !== id);
     editing = null; save(); renderItems(); scheduleBuilds();
   }
@@ -5884,7 +5893,7 @@ async function createSoulsApp(root, tool = 'souls') {
   // ---------- settings UI ----------
   function renderSettings() {
     if (tool === 'salvage') return renderSalvageOptions();
-    if (tool === 'glyphs') return renderListFilters();
+    if (trade) return;
     const st = S.settings;
     $('ssPrio').innerHTML = st.priority.length ? st.priority.map((a, i) => `<div class="ss-chip"><span class="ss-rank">${i + 1}</span>${icon(a)}<span>${esc(a)}</span>
       <span class="ss-chip-btns"><button type="button" data-up="${i}" aria-label="Move ${esc(a)} up" ${i ? '' : 'disabled'}>▲</button><button type="button" data-down="${i}" aria-label="Move ${esc(a)} down" ${i < st.priority.length - 1 ? '' : 'disabled'}>▼</button><button type="button" data-rm="${i}" aria-label="Remove ${esc(a)}">×</button></span></div>`).join('')
@@ -6023,83 +6032,6 @@ async function createSoulsApp(root, tool = 'souls') {
       return `<div class="sub-title">Page ${p.n} (${mine.length})</div><div class="ss-items">${mine.map(f => `<div class="sv-item">${itemCard(f.x.it, f.x.where)}${f.better.length ? `<details class="ss-fold"><summary>Outclassed by</summary>${f.better.map(brief).join('')}</details>` : ''}</div>`).join('')}</div>`; }).join('');
   }
 
-  // ---------- glyph list ----------
-  const LIST_PICKS = { glMatch: 'match', glRank: 'rank', glTier: 'tier', glCurse: 'curse', glCursePts: 'cursePts', glSort: 'sort' };
-  const LIST_TOGGLES = { glEquipped: 'equipped', glSplit: 'split' };
-  let posts = [];
-  function renderListFilters() {
-    const f = S.settings.list, d = blankList();
-    root.querySelectorAll('[data-glf]').forEach(b => { const on = f[b.dataset.glf].includes(b.dataset.glv); b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
-    for (const [id, k] of Object.entries(LIST_PICKS)) $(id).value = f[k];
-    for (const [id, k] of Object.entries(LIST_TOGGLES)) $(id).checked = f[k];
-    $('glMatch').disabled = !f.affixes.length;
-    const n = ['types', 'affixes'].filter(k => f[k].length).length + ['rank', 'tier', 'curse', 'cursePts', 'equipped'].filter(k => f[k] !== d[k]).length;
-    $('glActive').textContent = n ? `${n} active` : '';
-    $('glReset').disabled = !n;
-  }
-  function listed(it, f) {
-    const chosen = f.affixes.length ? it.aff.filter(a => f.affixes.includes(a.name)) : it.aff;
-    return (!f.types.length || f.types.includes(it.stat))
-      && (f.match === 'all' && f.affixes.length ? chosen.length === it.aff.length : chosen.length > 0)
-      && chosen.some(a => a.pts >= f.rank) && it.tier >= f.tier
-      && (!f.curse || it.curse.name === f.curse) && it.curse.pts <= f.cursePts;
-  }
-  // identical glyphs become one entry, whichever corner each affix is in
-  function grouped(list, sort) {
-    const groups = new Map();
-    for (const x of list) {
-      const aff = [...x.it.aff].sort((a, b) => b.pts - a.pts || a.name.localeCompare(b.name));
-      const key = [x.it.stat, x.it.tier, ...aff.map(a => a.name + a.pts), x.it.curse.name + x.it.curse.pts].join('|');
-      if (!groups.has(key)) groups.set(key, { it: x.it, aff, at: [] });
-      groups.get(key).at.push(x.where);
-    }
-    const pts = g => g.aff.reduce((n, a) => n + a.pts, 0), names = g => g.aff.map(a => a.name).join(' ');
-    const by = { points: (a, b) => pts(b) - pts(a), name: (a, b) => names(a).localeCompare(names(b)), tier: (a, b) => b.it.tier - a.it.tier, curse: (a, b) => a.it.curse.pts - b.it.curse.pts };
-    return [...groups.values()].sort((a, b) => by[sort](a, b) || by.points(a, b) || by.tier(a, b) || by.curse(a, b) || by.name(a, b));
-  }
-  const postLine = g => `- ${g.aff.map(a => `${a.name} ${a.pts}`).join(' / ')} · ${SS_TIERS[g.it.tierCol].n} · ${g.it.curse.name} curse ${g.it.curse.pts}${g.at.length > 1 ? ` (×${g.at.length})` : ''}`;
-  function postText(sections, limit) {
-    const out = [];
-    let cur = '';
-    for (const { type, groups, n } of sections) {
-      const head = `**${type} (${n})**`;
-      groups.forEach((g, i) => {
-        const line = postLine(g), start = i ? '\n' + line : `${cur ? '\n\n' : ''}${head}\n${line}`;
-        if (cur && cur.length + start.length > limit) { out.push(cur); cur = `**${type}${i ? ', continued' : ` (${n})`}**\n${line}`; }
-        else cur += start;
-      });
-    }
-    if (cur) out.push(cur);
-    return out;
-  }
-  function runGlyphList() {
-    const out = $('glResults'); if (!out) return;
-    const f = S.settings.list, all = allItems().filter(x => x.it.kind === 'glyph');
-    const sure = all.filter(x => !x.it.check && x.it.tier && x.it.stat && x.it.aff.length && x.it.aff.every(a => a.pts) && x.it.curse && x.it.curse.pts);
-    const unsure = all.length - sure.length, list = sure.filter(x => (x.page || f.equipped) && listed(x.it, f));
-    const notes = repeatedPages().map(([a, b]) => `<div class="ss-note"><strong>Page ${a} and Page ${b} look like the same page.</strong> Remove one under <strong>Your Items</strong>, or its glyphs will be counted twice.</div>`).join('')
-      + (unsure ? `<div class="ss-note">${plural(unsure, 'glyph')} left out because ${unsure === 1 ? 'it needs' : 'they need'} checking. Tap ${unsure === 1 ? 'it' : 'them'} under <strong>Your Items</strong> to confirm what was read.</div>` : '');
-    const sections = SS_STATS.map(type => { const mine = list.filter(x => x.it.stat === type); return { type, n: mine.length, groups: grouped(mine, f.sort) }; }).filter(s => s.n);
-    $('glCount').textContent = all.length ? `${list.length} of ${plural(all.length, 'glyph')}` : '';
-    const row = g => `<div class="gl-row"><img class="ss-thumb" src="${g.it.thumb}" alt="">
-      ${[0, 1].map(i => g.aff[i] ? `<div class="ss-line">${icon(g.aff[i].name, 'ss-ic-sm')}${ptsChip(g.aff[i].col, g.aff[i].pts)}<span>${esc(g.aff[i].name)}</span></div>` : '<div></div>').join('')}
-      <div class="ss-line"><span class="ss-dot" style="--c:${SS_HEX[g.it.tierCol]}"></span><span>${SS_TIERS[g.it.tierCol].n}</span></div>
-      <div class="ss-line ss-curse">${curseIcon(g.it.curse.name, 'ss-ic-sm')}${ptsChip(g.it.curse.col, g.it.curse.pts)}<span>${esc(g.it.curse.name)} curse</span></div>
-      <div class="ss-where">${g.at.length > 1 ? `<span class="gl-count">×${g.at.length}</span>` : ''}${g.at.map(esc).join(', ')}</div></div>`;
-    out.innerHTML = notes + (sections.map(s => `<div class="sub-title">${s.type} (${s.n})</div><div class="gl-rows">${s.groups.map(row).join('')}</div>`).join('')
-      || `<div class="ss-empty">${all.length ? 'No glyphs match these filters.' : 'Scan your inventory pages to list your glyphs.'}</div>`);
-    posts = postText(sections, f.split ? 2000 : Infinity);
-    $('glPostInfo').textContent = posts.length > 1 ? `${posts.length} messages` : '';
-    $('glPost').innerHTML = posts.map((t, i) => `<div class="gl-msg"><div class="ss-row"><span class="ss-label" style="margin:0">${posts.length > 1 ? `Message ${i + 1} of ${posts.length} · ` : ''}${t.length.toLocaleString()} characters</span>
-      <button class="btn btn-primary ss-sm" type="button" data-copy="${i}">Copy</button></div><pre class="gl-post" tabindex="0">${esc(t)}</pre></div>`).join('') || '<div class="ss-empty">The list to copy appears here.</div>';
-  }
-  async function copyPost(btn) {
-    const pre = btn.closest('.gl-msg').querySelector('pre');
-    try { await navigator.clipboard.writeText(posts[+btn.dataset.copy]); btn.textContent = 'Copied'; }
-    catch { getSelection().selectAllChildren(pre); btn.textContent = 'Selected, now copy it'; }
-    setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
-  }
-
   // ---------- events ----------
   on($('ssAuto'), 'change', () => { Reader.keep.autoAdd = $('ssAuto').checked; });
   on($('ssAddScreen'), 'click', () => { const g = grabFrame(); if (!g) return; showCanvas(g.cv, g.res.tiles); addRead(g.res, rescanId ? 'Rescanned this screen' : 'Added this screen', g.cv); });
@@ -6108,6 +6040,7 @@ async function createSoulsApp(root, tool = 'souls') {
   on(window, 'paste', (e) => {
     const items = e.clipboardData ? [...e.clipboardData.items] : [];
     const im = items.find(x => x.type && x.type.startsWith('image/'));
+    if (im && trade && trade.paste(im.getAsFile())) { e.preventDefault(); return; }
     if (im) { e.preventDefault(); addImageBlob(im.getAsFile(), 'Read pasted screenshot'); }
   });
   on(stage, 'dragover', (e) => { e.preventDefault(); stage.classList.add('ss-drop'); });
@@ -6175,7 +6108,7 @@ async function createSoulsApp(root, tool = 'souls') {
   });
   on(root, 'click', (e) => {
     const t = e.target;
-    if (t.id === 'ssClearYes') { S.pages = []; S.equipped = []; unknown = []; session.clear(); editing = null; $('ssConfirm').hidden = true; save(); renderItems(); scheduleBuilds(); return; }
+    if (t.id === 'ssClearYes') { S.pages = []; S.equipped = []; unknown = []; session.clear(); if (trade) trade.cleared(); editing = null; $('ssConfirm').hidden = true; save(); renderItems(); scheduleBuilds(); return; }
     if (t.id === 'ssClearNo') { $('ssConfirm').hidden = true; return; }
     if (t.id === 'ssEdSave') return saveEditor();
     if (t.id === 'ssEdCancel') { editing = null; $('ssEditor').innerHTML = ''; return; }
@@ -6188,10 +6121,7 @@ async function createSoulsApp(root, tool = 'souls') {
     if (b && b.dataset.pview) { openPreview = openPreview === b.dataset.pview ? null : b.dataset.pview; renderItems(); return; }
     if (b && b.dataset.pdel) { S.pages = S.pages.filter(p => p.id !== b.dataset.pdel); save(); renderItems(); scheduleBuilds(); return; }
     const st = S.settings;
-    if (b && b.dataset.copy) return void copyPost(b);
     if (b && b.dataset.svmode) st.salvageBy = b.dataset.svmode;
-    else if (b && b.dataset.glf) { const k = b.dataset.glf, v = b.dataset.glv; st.list[k] = st.list[k].includes(v) ? st.list[k].filter(x => x !== v) : st.list[k].concat(v); }
-    else if (b && b.id === 'glReset') st.list = { ...blankList(), sort: st.list.sort, split: st.list.split };
     else if (b && b.dataset.keep) st.keepAffixes = st.keepAffixes.includes(b.dataset.keep) ? st.keepAffixes.filter(a => a !== b.dataset.keep) : st.keepAffixes.concat(b.dataset.keep);
     else if (b && b.dataset.up !== undefined) { const i = +b.dataset.up; [st.priority[i - 1], st.priority[i]] = [st.priority[i], st.priority[i - 1]]; }
     else if (b && b.dataset.down !== undefined) { const i = +b.dataset.down; [st.priority[i + 1], st.priority[i]] = [st.priority[i], st.priority[i + 1]]; }
@@ -6211,8 +6141,6 @@ async function createSoulsApp(root, tool = 'souls') {
     const t = e.target, st = S.settings;
     if (t.id === 'ssPrioAdd') { if (t.value && st.priority.length < 6) st.priority.push(t.value); }
     else if (t.id === 'svCopies') st.salvageCopies = +t.value;
-    else if (LIST_PICKS[t.id]) { const k = LIST_PICKS[t.id]; st.list[k] = typeof blankList()[k] === 'number' ? +t.value : t.value; }
-    else if (LIST_TOGGLES[t.id]) st.list[LIST_TOGGLES[t.id]] = t.checked;
     else if (t.id === 'ssMode') st.mode = t.value;
     else if (t.id === 'ssStat') st.stat = t.value;
     else if (t.id === 'ssGlyphSlots') st.glyphSlots = +t.value;
@@ -6237,12 +6165,27 @@ async function createSoulsApp(root, tool = 'souls') {
   });
 
   try { $('ssZoom').checked = !!localStorage.getItem(SS_KEY + '-zoom'); } catch {}
-  renderSettings(); renderItems(); renderAreas(); scheduleBuilds();
-  const disconnect = Reader.connect({ rate: 15, hint: 'detail', start: startReading, stop: stopReading });
+  let disconnect = null;
+  function reading(want) {
+    if (!want && disconnect) { disconnect(); disconnect = null; if (stream) stopReading(); }
+    else if (want && !disconnect) disconnect = Reader.connect({ rate: 15, hint: 'detail', start: startReading, stop: stopReading });
+  }
+  function learnCentre(label, px) { S.learned.centre = S.learned.centre.concat([[label, toB64(px)]]).slice(-20); }
+  // an unknown item read again, as `label` or as whatever it now looks like
+  function rebuild({ nt, cols, soft }, label, th) {
+    softMode = soft;
+    const k = kindOf(label || matchCentre(nt, 24)); if (!k || k.kind === 'ignore') return null;
+    const it = buildItem(k.kind, nt, cols, th); if (k.stat) it.stat = k.stat; it.sig = itemSig(it);
+    return it;
+  }
+  if (tool === 'trade') trade = createTrade({ S, $, root, on, esc, icon, curseIcon, ptsChip, save, plural, toB64, unb64, uid, thumb, session, soulReady, soulVals, allItems, findItem, rng,
+    repeatedPages, itemCard, openEditor, renderItems, pageSig, snapshot, readScreen, reading, learnCentre, rebuild });
+  renderSettings(); renderItems(); renderAreas();
+  if (trade) trade.start(); else { scheduleBuilds(); reading(true); }
 
   return {
     destroy() {
-      alive = false; disconnect(); stream = null; clearInterval(autoTimer); video.srcObject = null;
+      alive = false; if (disconnect) disconnect(); if (trade) trade.destroy(); stream = null; clearInterval(autoTimer); video.srcObject = null;
       if (rafId) cancelAnimationFrame(rafId); rafId = 0;
       clearTimeout(buildTimer);
       cleanups.forEach(fn => { try { fn(); } catch {} });
@@ -6912,6 +6855,594 @@ function createAdvisorApp() {
   };
 }
 
+// === trade/text ===
+// Trading Helper: the text of a trade post. write() makes it, read() turns it, or a hand-written post, back into items.
+// An item is { sec, aff: [{ name, lo, hi }], curse: { name, lo, hi }, tier, name }. lo and hi are null when not stated.
+const TradeText = (() => {
+  'use strict';
+  const STATS = ['Power', 'Weaponry', 'Speed', 'Defence'], CURSES = ['Power', 'Crit', 'Speed', 'Defence'];
+  const TIERS = ['', 'Uncommon', 'Rare', 'Epic', 'Legendary'];
+  const SECTIONS = [...STATS.map(s => [s, `${s} Glyphs`]), ['glyph', 'Glyphs of Unknown Type'], ['stone', 'Soulstones'], ['raw', 'Unrolled Soulstones'], ['other', 'Other Items']];
+  const TITLE = Object.fromEntries(SECTIONS);
+  const isGlyph = (sec) => STATS.includes(sec) || sec === 'glyph';
+
+  const num = (v) => (v.lo === null || v.lo === undefined ? '' : ' ' + (v.lo === v.hi ? v.lo : `${v.lo}–${v.hi}`));
+  function line(e) {
+    if (e.sec === 'other') return e.name;
+    return [e.aff.map(a => a.name + num(a)).join(' / '), isGlyph(e.sec) && e.tier ? TIERS[e.tier] : '', e.curse ? `${e.curse.name} curse${num(e.curse)}` : ''].filter(Boolean).join(' · ');
+  }
+  // sections: [{ sec, n, groups: [{ e, n }] }]. Returns one text per message of at most `limit` characters.
+  function write(sections, limit) {
+    const out = [];
+    let cur = '';
+    for (const { sec, groups, n } of sections) groups.forEach((g, i) => {
+      const text = `- ${line(g.e)}${g.n > 1 ? ` (×${g.n})` : ''}`;
+      const add = i ? '\n' + text : `${cur ? '\n\n' : ''}**${TITLE[sec]} (${n})**\n${text}`;
+      if (cur && cur.length + add.length > limit) { out.push(cur); cur = `**${TITLE[sec]}${i ? ', continued' : ` (${n})`}**\n${text}`; }
+      else cur += add;
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+
+  // ---- names as players write them ----
+  const ALIAS = {
+    'Vengeance': ['vengeance', 'veng', 'venge'], 'Juggernaut': ['juggernaut', 'jugger', 'jugg', 'jug'], 'Ability Master': ['ability master', 'ability', 'abil'],
+    'Hexed': ['hexed', 'hex'], 'Adrenaline': ['adrenaline', 'adren', 'adre'], 'Precision': ['precision', 'prec'], 'Blunt Force': ['blunt force', 'blunt'],
+    'Bloodlust': ['bloodlust', 'blood lust', 'blood'], 'Preemptive Strike': ['preemptive strike', 'pre emptive strike', 'preemptive', 'pre emptive', 'preempt', 'preemp', 'pre strike'],
+    'Tenacity': ['tenacity', 'tenac', 'tena'], 'Fortitude': ['fortitude', 'fort'], 'Merciless': ['merciless', 'merci', 'merc'],
+    'Heavy Armor': ['heavy armor', 'heavy armour', 'heavy'], 'Emergency Rescue': ['emergency rescue', 'emergency', 'rescue'], 'Bountiful': ['bountiful', 'bounti', 'bounty'], 'Haste': ['haste'],
+  };
+  // initials could be ordinary words, so they count only in capitals with a number beside them
+  const INITIALS = { AM: 'Ability Master', BF: 'Blunt Force', PS: 'Preemptive Strike', HA: 'Heavy Armor', ER: 'Emergency Rescue' };
+  const NAMES = Object.keys(ALIAS), ALIASES = NAMES.flatMap((n, i) => ALIAS[n].map(a => [a, i])).sort((a, b) => b[0].length - a[0].length);
+  const SPELL = NAMES.flatMap((n, i) => n.includes(' ') ? [] : [[n.toLowerCase(), i]]).concat([['preemptive', NAMES.indexOf('Preemptive Strike')]]);
+  const STAT = { power: 'Power', pow: 'Power', pwr: 'Power', weaponry: 'Weaponry', weapon: 'Weaponry', wep: 'Weaponry', speed: 'Speed', spd: 'Speed', defence: 'Defence', defense: 'Defence', def: 'Defence', crit: 'Crit' };
+  const STAT_RE = 'power|pow|pwr|speed|spd|crit|defence|defense|def';
+  function edits(a, b) {
+    let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) { const next = [i]; for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); row = next; }
+    return row[b.length];
+  }
+
+  function readOwn(text, sec) {   // a line that write() made
+    const m = /^(.*?)(?: \(×(\d+)\))?$/.exec(text), n = +(m[2] || 1), parts = m[1].split(' · ');
+    if (sec === 'glyph') return null;
+    if (sec === 'other') return { n, e: { sec, name: m[1], aff: [], curse: null, tier: 0 } };
+    const one = (t, names, tail) => {
+      const r = new RegExp(`^(${names.join('|')})${tail}(?: (\\d+)(?:[–-](\\d+))?)?$`).exec(t);
+      return r && { name: r[1], lo: r[2] ? +r[2] : null, hi: r[2] ? +(r[3] || r[2]) : null };
+    };
+    const aff = parts.shift().split(' / ').map(t => one(t, NAMES, '')), tier = isGlyph(sec) ? TIERS.indexOf(parts.shift()) : 0;
+    const curse = parts.length ? one(parts.shift(), CURSES, ' curse') : null;
+    if (aff.some(a => !a) || parts.length || (isGlyph(sec) && (tier < 1 || !curse || aff.some(a => a.lo === null)))) return null;
+    return { n, e: { sec, aff, curse, tier } };
+  }
+
+  function readLoose(raw, ctx, depth = 0) {   // a line someone typed
+    let s = ' ' + raw.replace(/\b(AM|BF|PS|HA|ER|bf|ps)(?=\s*[+:]?\s*\d)/g, (w) => INITIALS[w.toUpperCase()]).toLowerCase().replace(/pre-empt/g, 'preempt') + ' ';
+    s = s.replace(/([a-z])(\d)/g, '$1 $2').replace(/(\d)([a-z×])/g, '$1 $2');
+    let n = 1;
+    s = s.replace(/(?:^|[\s(])[x×]\s*(\d{1,2})\b|\b(\d{1,2})\s*[x×](?=\s)/, (_, a, b) => { n = +(a || b); return ' '; });
+    s = s.replace(/\b\d[\d.,]*\s*(k|m|b|gems?|gold|diamonds?|coins?|each|ea)\b/g, ' ').replace(/\b(for|price|asking|cost|costs)\s*:?\s*\d[\d.,]*/g, ' ').replace(/\b\d{3,}\b/g, ' ');
+    let curse = null;
+    const take = (name, pts) => { if (!curse) curse = { name: STAT[name], lo: pts ? +pts : null, hi: pts ? +pts : null }; return ' ; '; };
+    s = s.replace(new RegExp(`([,;/·|(-]\\s*)(\\d{1,2})\\s+(${STAT_RE})\\s+curse(?!\\s*[:+-]?\\s*\\d)`), (_, a, p, c) => take(c, p));
+    s = s.replace(new RegExp(`\\b(${STAT_RE})\\s+curse\\s*[:+-]?\\s*(\\d{1,2})?\\b`), (_, c, p) => take(c, p));
+    s = s.replace(new RegExp(`\\bcursed?\\s*(?:of\\s+)?[:-]?\\s*(${STAT_RE})\\s*[:+-]?\\s*(\\d{1,2})?\\b`), (_, c, p) => take(c, p));
+    let tier = 0;
+    s = s.replace(/\b(uncommon|rare|epic|legendary|legend)\b/, (w) => { tier = TIERS.findIndex(t => t && t.toLowerCase().startsWith(w)); return ' '; });
+    for (const [a, i] of ALIASES) s = s.replace(new RegExp(`\\b${a}\\b`, 'g'), ` §${String.fromCharCode(65 + i)} `);
+    s = s.replace(/[a-z]{6,}/g, (w) => { const hit = SPELL.find(([name]) => edits(w, name) <= (name.length > 7 ? 2 : 1)); return hit ? ` §${String.fromCharCode(65 + hit[1])} ` : w; });
+    const stone = /\b(soul\s*stones?|ss)\b/.test(s), unrolled = /\bun-?\s?rolled\b/.test(s);
+    s = s.replace(/\bsoul\s*stones?\b|\bss\b/g, ' ');
+    const stat = /\b(power|pow|pwr|weaponry|weapon|wep|speed|spd|defence|defense|def)\b/.exec(s);
+    let sec = stone ? (unrolled ? 'raw' : 'stone') : stat ? STAT[stat[1]] : /\bglyphs?\b/.test(s) ? 'glyph' : ctx || '';
+    const found = [...s.matchAll(/§([A-Z])/g)].map(m => NAMES[m[1].charCodeAt(0) - 65]);
+    if (!found.length) return [];
+    if (found.length > (isGlyph(sec) ? 2 : 3) && !depth) {   // several items on one line
+      const kind = stone ? 'soulstone ' : stat && !curse ? stat[1] + ' glyph ' : '';
+      const all = raw.split(/[,;|]|\s+and\s+/).flatMap(p => readLoose(kind + p, sec, 1));
+      if (all.length > 1) return all;
+    }
+    // points come after each name ("Haste 3"), before it ("3 Haste"), or together ("3/2 Haste/Hexed")
+    const bare = s.replace(/\b(rank|lvl|level|lv|r|t|pts?|points?)\b/g, ' ').replace(/[+:=()]/g, ' ');
+    const together = /(?<![§A-Z]\s*)\b(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*\/\s*(\d{1,2}))?\b/.exec(bare), many = together && together.slice(1).filter(Boolean).map(Number);
+    const tokens = [...bare.matchAll(/§[A-Z]|\b\d{1,2}\b/g)].map(m => m[0]), nums = tokens.filter(t => t[0] !== '§').length;
+    let pts;
+    if (many && many.length === found.length && nums === many.length) pts = many;
+    else {
+      const first = tokens[0][0] !== '§' && tokens[tokens.length - 1][0] === '§'; pts = [];
+      tokens.forEach((t, i) => { if (t[0] === '§') { const v = tokens[first ? i - 1 : i + 1]; pts.push(v && v[0] !== '§' ? +v : null); } });
+    }
+    if (!sec) sec = found.length > 2 || pts.some(p => p > 3) ? 'stone' : 'glyph';
+    const max = isGlyph(sec) ? 3 : 10, fit = (p) => (p === null || p > max || (isGlyph(sec) && p < 1) ? null : p);
+    const aff = found.slice(0, isGlyph(sec) ? 2 : 3).map((name, i) => { const p = fit(pts[i]); return { name, lo: p, hi: p }; });
+    if (curse && curse.lo !== null && fit(curse.lo) === null) curse.lo = curse.hi = null;
+    if (aff.length < 2 && aff[0].lo === null && !stone && !stat) return [];   // one affix name in ordinary chat
+    return [{ n, e: { sec, aff, curse, tier: isGlyph(sec) ? tier : 0 } }];
+  }
+
+  // Returns { items: [{ n, e, seller, src, sure }], skipped: [lines without an item], wanted }. wanted counts "looking to buy" lines.
+  function read(text) {
+    const items = [], skipped = [];
+    let seller = '', sec = '', left = 0, want = false, wanted = 0, last = '';
+    const WHEN = '(?:\\[?(?:today|yesterday)\\b.*|\\[?\\d{1,2}[/.]\\d{1,2}[/.]\\d{2,4}.*|\\[?\\d{1,2}:\\d{2}.*)$';
+    const named = new RegExp(`^(.{1,40}?)\\s*[—–]\\s*${WHEN}`, 'i'), when = new RegExp(`^\\s*(?:[—–]\\s*)?${WHEN}`, 'i');
+    const by = (name) => { seller = name.trim(); sec = ''; left = 0; want = false; };
+    for (const raw of text.split(/\r?\n/)) {
+      const t = raw.replace(/\*\*|__|`|~~/g, '').replace(/^[\s>]*(?:[-*•◦▪]\s+)?/, '').trim();
+      if (!t) continue;
+      if (when.test(t)) { if (last) { if (skipped[skipped.length - 1] === last) skipped.pop(); by(last); } last = ''; continue; }
+      const m = named.exec(t); if (m) { by(m[1]); last = ''; continue; }
+      last = '';
+      const h = /^(.*?)(?:, continued)?(?: \((\d+)\))?\s*:?$/.exec(t), title = h && SECTIONS.find(([, name]) => name.toLowerCase() === h[1].toLowerCase() || name.toLowerCase() === h[1].toLowerCase() + 's');
+      if (title) { if (!(title[0] === sec && /, continued/.test(t))) left = +(h[2] || 0); sec = title[0]; want = false; continue; }
+      if (/\b(wts|selling|for sale)\b/i.test(t)) want = false;
+      else if (/\b(wtb|lf|looking for|buying|want to buy)\b/i.test(t)) want = true;
+      if (want) { wanted++; continue; }
+      const own = sec && (sec !== 'other' || left > 0) ? readOwn(t, sec) : null;
+      if (own) { left -= own.n; items.push({ ...own, seller, src: t, sure: true }); continue; }
+      const loose = readLoose(t, sec === 'other' ? '' : sec);
+      if (loose.length) items.push(...loose.map(x => ({ ...x, seller, src: t, sure: false })));
+      else { skipped.push(t); last = t.length <= 40 ? t : ''; }
+    }
+    return { items, skipped, wanted };
+  }
+  return { STATS, TIERS, SECTIONS, TITLE, isGlyph, line, write, read };
+})();
+
+// === trade/app ===
+// Trading Helper: the list, its filters and the post, on top of the shared scanner. `X` holds what it uses from there.
+async function tradeInit(root) {
+  const pick = (id, label, opts) => `<label><span class="ss-label">${label}</span><select id="${id}" class="select-zen ss-select">${opts.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>`;
+  const chips = (field, list, icons) => list.map(([v, t]) => `<button class="sv-keep" type="button" data-trf="${field}" data-trv="${v}" aria-pressed="false">${icons ? `<img class="ss-ic-sm" src="${SS_ICONS[v]}" alt="">` : ''}${t}</button>`).join('');
+  root.innerHTML = `
+    <h2 class="title tab-title">Trading Helper</h2>
+
+    <section class="card tr-ask">
+      <div class="panel-title" id="trAsk">What are you wanting to do?</div>
+      <div class="segmented" role="group" aria-labelledby="trAsk">
+        <button class="seg-btn" type="button" data-trmode="buy" aria-pressed="false">Buying</button>
+        <button class="seg-btn" type="button" data-trmode="sell" aria-pressed="false">Selling</button>
+      </div>
+    </section>
+    <div id="trBar"></div>
+
+    <div id="trBuy" hidden>
+      <details class="card sec-fold how-to" data-how="trade-buy"${howOpen('trade-buy')}>
+        <summary><span class="panel-title">How to Use</span></summary>
+        <ol>
+          <li>Copy a seller's post from Discord and paste it under <strong>Add a Post</strong>. You can paste several posts, one after another.</li>
+          <li>If the seller posted a picture of their inventory, paste or drop the picture there instead.</li>
+          <li>Under <strong>Filters</strong>, choose what you're looking for.</li>
+        </ol>
+        <div class="sub-title">Reading the List</div>
+        <ul>
+          <li>Posts made with this tool are read exactly. Other posts are interpreted, so those items are marked <strong>Interpreted</strong> and show the seller's own words.</li>
+          <li>Items marked <strong>Check Picture</strong> were hard to read, so compare them with the seller's picture.</li>
+          <li>Lines that ask to buy (WTB, LF) are left out.</li>
+        </ul>
+      </details>
+
+      <section class="card" id="trBuyCard">
+        <div class="sec-head"><div class="panel-title">Add a Post</div><span class="badge" id="trBuyInfo"></span></div>
+        <label class="ss-label" for="trText">Text from Discord</label>
+        <textarea id="trText" class="tr-text" rows="7" spellcheck="false" placeholder="Paste one or more posts here"></textarea>
+        <div class="ss-row tr-pics">
+          <button class="btn btn-ghost ss-sm" id="trOpen" type="button">Open Pictures</button>
+          <input type="file" id="trFile" accept="image/*" multiple hidden>
+          <span class="hint">You can also paste or drop a picture of an inventory here.</span>
+          <button class="btn btn-ghost ss-sm" id="trBuyClear" type="button">Clear Posts</button>
+        </div>
+        <div id="trShots"></div>
+        <div class="ss-note" id="trBuyNote" role="status" hidden></div>
+        <details class="ss-fold" id="trSkipped" hidden><summary></summary><div class="tr-skipped"></div></details>
+      </section>
+    </div>
+
+    <div id="trSell" hidden>
+      <details class="card sec-fold how-to" data-how="trade-sell"${howOpen('trade-sell')}>
+        <summary><span class="panel-title">How to Use</span></summary>
+        <ol>
+          <li>Press <strong>Capture Window</strong> above and choose the window that shows your phone. You can use screenshots instead.</li>
+          <li>Open <strong>Gear</strong> in the game, scroll to <strong>Inventory</strong> and flip through your pages. Each page is added when it holds still.</li>
+          <li>Under <strong>Scan Your Inventory</strong>, finish the yellow and red squares you want to sell.</li>
+          <li>Under <strong>Filters</strong>, narrow the list to what you want to sell. Press <strong>Hide</strong> to leave out a single item.</li>
+          <li>Under <strong>Copy for a Post</strong>, press <strong>Copy</strong> and paste the text into Discord.</li>
+        </ol>
+        <div class="sub-title">Soulstones</div>
+        <ul>
+          <li>The inventory only shows a range for a soulstone's points. For exact points, open the soulstone in the game's <strong>Inventory Viewer</strong> while capturing, or type the points.</li>
+          <li>Soulstones without exact points are listed with their range, such as Haste 1–3.</li>
+        </ul>
+      </details>
+
+      <section class="card">
+        <div class="sec-head"><div class="panel-title">Scan Your Inventory</div><span class="badge" id="trScanInfo"></span></div>
+        <div class="tr-prompt" id="trPrompt" role="status"></div>
+        <div class="tr-pages" id="trPages"></div>
+        <div id="trGrid"></div>
+        <div id="trNeeds"></div>
+      </section>
+      ${ssReaderCards()}
+    </div>
+
+    <div id="trList" hidden>
+      <details class="card sec-fold" open>
+        <summary><span class="panel-title">Filters</span><span class="badge" id="trActive"></span></summary>
+        <div class="gl-filters">
+          <label><span class="ss-label">Search</span><input class="tr-find" id="trFind" type="search" autocomplete="off" placeholder="Affix, item or seller"></label>
+          <div><div class="ss-label">Items</div><div class="ss-row ss-tight">${chips('secs', TradeText.SECTIONS)}</div></div>
+          <div><div class="ss-label">Affixes</div><div class="ss-row ss-tight">${chips('affixes', SS_AFFIXES.map(a => [a, a]), true)}</div></div>
+          <div class="ss-grid2">
+            ${pick('trMatch', 'Match', [['any', 'Any chosen affix'], ['all', 'Only chosen affixes'], ['none', 'Leave out chosen affixes']])}
+            ${pick('trRank', 'Glyph affix points', [[1, 'Any'], [2, '2 or more'], [3, '3']])}
+            ${pick('trTier', 'Glyph stat tier', [[0, 'Any'], [2, 'Rare or better'], [3, 'Epic or better'], [4, 'Legendary']])}
+            ${pick('trStone', 'Soulstone affix points', [[0, 'Any'], [4, '4 or more'], [6, '6 or more'], [8, '8 or more'], [10, '10']])}
+            ${pick('trCurse', 'Curse', [['', 'Any'], ...SSE.CURSES.map(c => [c, c])])}
+            ${pick('trCursePts', 'Glyph curse points', [[3, 'Any'], [2, '2 or less'], [1, '1']])}
+            ${pick('trStoneCurse', 'Soulstone curse points', [[10, 'Any'], [5, '5 or less'], [3, '3 or less']])}
+            ${pick('trSort', 'Sort by', [['points', 'Affix points'], ['name', 'Name'], ['tier', 'Stat tier'], ['curse', 'Lowest curse']])}
+          </div>
+          <div class="ss-row"><span id="trEqWrap">${onOff('trEquipped', 'Include equipped')}</span><button class="btn btn-ghost ss-sm" id="trReset" type="button">Clear Filters</button></div>
+        </div>
+      </details>
+
+      <section class="card">
+        <div class="sec-head"><div class="panel-title" id="trListTitle"></div><span class="badge" id="trCount"></span></div>
+        <div id="trResults"></div>
+      </section>
+
+      <section class="card" id="trPostCard">
+        <div class="sec-head"><div class="panel-title">Copy for a Post</div><span class="badge" id="trPostInfo"></span></div>
+        ${onOff('trSplit', 'Split for Discord')}
+        <div class="hint" style="text-align:left">Discord allows 2,000 characters in a message, so a long list is split into several.</div>
+        <div id="trPost"></div>
+      </section>
+    </div>
+  `;
+  const created = await createSoulsApp(root, 'trade');
+  if (created) soulsApp = created;
+}
+
+function createTrade(X) {
+  const { S, $, root, on, esc, icon, curseIcon, ptsChip, save, plural } = X;
+  const COLS = 8, ROWS = 3;
+  const blankFilter = () => ({ find: '', secs: [], affixes: [], match: 'any', rank: 1, tier: 0, stone: 0, curse: '', cursePts: 3, stoneCurse: 10, sort: 'points', equipped: false });
+  const PICKS = { trMatch: 'match', trRank: 'rank', trTier: 'tier', trStone: 'stone', trCurse: 'curse', trCursePts: 'cursePts', trStoneCurse: 'stoneCurse', trSort: 'sort' };
+  const T = S.settings.trade = Object.assign({ mode: '', total: 0, names: [], text: '', shots: [], split: true, hidden: { buy: [], sell: [] } }, S.settings.trade || {});
+  T.filters = { buy: { ...blankFilter(), ...(T.filters || {}).buy }, sell: { ...blankFilter(), ...(T.filters || {}).sell } };
+  const filter = () => T.filters[T.mode];
+  let seen = null, openPage = null, posts = [], needsHTML = '';
+
+  // ---------- items the other tools skip: unrolled soulstones, and art the scanner doesn't know ----------
+  const print = (nt) => X.toB64(SSR.innerOf(SSR.centreCrop(nt), SSR.CENS, SSR.CTS));
+  const named = () => T.names.map(([name, b]) => ({ name, w: SSR.CTS, h: SSR.CTS, px: X.unb64(b) }));
+  function nameOf(crop, size, soft) {   // undefined: not seen before. '' : marked as not for sale.
+    const r = T.names.length ? SSR.rank(crop, size, named(), soft) : [], other = r.find(x => x.name !== r[0].name);
+    return r[0] && r[0].d <= 11 && !(other && other.d - r[0].d < 2) ? r[0].name : undefined;
+  }
+  // Turns what the scanner said about one slot into what the grid shows, and keeps the items it would have dropped.
+  function slot(cv, t, status, res) {
+    if (status === 'empty') return status;
+    const it = t.item, at = t.row === undefined ? null : { row: t.row + 1, col: t.col + 1 };
+    if (it && it.unrolled) { it.slot = at; res.extra.push(it); return it.check ? 'check' : 'ok'; }
+    if (it) return it.check || (it.kind === 'soulstone' && !X.soulReady(it)) ? 'check' : 'ok';
+    res.unknown = res.unknown.filter(u => u.slot !== t);
+    const nt = SSR.normTile(cv, t), soft = t.s < 90, name = nameOf(SSR.centreCrop(nt), SSR.CENS, soft);
+    const x = { id: X.uid(), kind: 'other', slot: at, thumb: X.thumb(cv, t), print: print(nt), name: name || null, off: name === '' };
+    X.session.set(x.id, { nt, soft, cols: t.cols });
+    res.extra.push(x);
+    return x.off ? 'off' : x.name ? 'ok' : 'unread';
+  }
+  const tradePages = () => S.pages.filter(p => p.extra).sort((a, b) => a.n - b.n);
+  const taken = (p) => new Set(p.items.filter(i => i.slot).map(i => i.slot.row + ',' + i.slot.col));
+  // a slot can't hold two items: what the shared scanner read wins over an unknown one
+  const extras = (p) => { const used = taken(p); return (p.extra || []).filter(x => !x.slot || !used.has(x.slot.row + ',' + x.slot.col)); };
+  function keep(page, res) {
+    const clear = new Set(res.extra.filter(x => x.slot && (x.kind === 'soulstone' || x.name || x.off)).map(x => x.slot.row + ',' + x.slot.col));
+    page.items = page.items.filter(i => !i.slot || !clear.has(i.slot.row + ',' + i.slot.col));
+    page.extra = res.extra;
+    if (res.pageNo) T.total = res.pageNo.total;
+    openPage = page.id;
+  }
+  const statusOf = (it) => it.kind === 'other' ? (it.off ? 'off' : it.name ? 'ok' : 'unread') : it.check || (!it.unrolled && it.kind === 'soulstone' && !X.soulReady(it)) ? 'check' : 'ok';
+
+  // ---------- what one item is, for the list ----------
+  const same = (v) => (Number.isFinite(v) ? { lo: v, hi: v } : { lo: null, hi: null });
+  function entry(it, vals) {
+    if (it.kind === 'other') return { sec: 'other', name: it.name, aff: [], curse: null, tier: 0 };
+    const pts = (a, v) => it.unrolled ? same(null) : it.kind === 'glyph' ? same(a.pts) : Number.isFinite(v) ? same(v) : { lo: X.rng(a.col)[0], hi: X.rng(a.col)[1] };
+    return { sec: it.kind === 'glyph' ? it.stat : it.unrolled ? 'raw' : 'stone', tier: it.tier || 0,
+      aff: it.aff.map((a, i) => ({ name: a.name, ...pts(a, vals && vals.a[i]) })), curse: it.curse ? { name: it.curse.name, ...pts(it.curse, vals && vals.c) } : null };
+  }
+  const whole = (it) => it.kind === 'other' ? !!it.name : !it.check && it.aff.length && (it.kind !== 'glyph' || (it.tier && it.stat && it.aff.every(a => a.pts) && it.curse && it.curse.pts));
+  function selling() {
+    const all = X.allItems().map(x => ({ it: x.it, where: x.where, equipped: !x.page }));
+    for (const p of tradePages()) for (const it of extras(p)) if (!it.off) all.push({ it, where: `Page ${p.n}` + (it.slot ? ` · row ${it.slot.row}, slot ${it.slot.col}` : '') });
+    const sure = all.filter(x => whole(x.it));
+    return { waiting: all.length - sure.length, list: sure.map(x => ({ e: entry(x.it, X.soulVals(x.it)), thumb: x.it.thumb, where: x.where, equipped: x.equipped, n: 1 })) };
+  }
+  let parsed = { text: null };
+  function buying() {
+    if (parsed.text !== T.text) parsed = { text: T.text, ...TradeText.read(T.text) };
+    const list = parsed.items.map(x => ({ e: x.e, n: x.n, where: x.seller, src: x.sure ? '' : x.src }));
+    for (const s of T.shots) for (const x of s.items) list.push({ e: x.e, n: 1, thumb: x.thumb, where: s.name, unsure: x.unsure });
+    return { waiting: 0, list };
+  }
+  function passes(x, f) {
+    const { e } = x, glyph = TradeText.isGlyph(e.sec), stone = e.sec === 'stone' || e.sec === 'raw';
+    if (x.equipped && !f.equipped) return false;
+    if (f.secs.length && !f.secs.includes(e.sec)) return false;
+    const mine = f.affixes.length ? e.aff.filter(a => f.affixes.includes(a.name)) : e.aff;
+    if (f.affixes.length && (f.match === 'none' ? mine.length : f.match === 'all' ? !e.aff.length || mine.length < e.aff.length : !mine.length)) return false;
+    const least = glyph ? (f.rank > 1 ? f.rank : 0) : stone ? f.stone : 0, most = glyph ? (f.cursePts < 3 ? f.cursePts : 99) : stone ? (f.stoneCurse < 10 ? f.stoneCurse : 99) : 99;
+    if (least && !(f.match === 'none' || !mine.length ? e.aff : mine).some(a => a.lo !== null && a.lo >= least)) return false;
+    if (glyph && f.tier && e.tier < f.tier) return false;
+    if (f.curse && !(e.curse && e.curse.name === f.curse)) return false;
+    if (most < 99 && e.curse && !(e.curse.hi !== null && e.curse.hi <= most)) return false;
+    const words = f.find.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return true;
+    const text = `${TradeText.TITLE[e.sec]} ${TradeText.line(e)} ${T.mode === 'buy' ? x.where + ' ' + (x.src || '') : ''}`.toLowerCase();
+    return words.every(w => text.includes(w));
+  }
+  // identical items become one row, whichever corner each affix is in
+  function grouped(list, sort) {
+    const groups = new Map(), sum = (g) => g.e.aff.reduce((n, a) => n + (a.lo || 0), 0), curse = (g) => (g.e.curse && g.e.curse.hi !== null ? g.e.curse.hi : 99);
+    for (const x of list) {
+      const e = { ...x.e, aff: [...x.e.aff].sort((a, b) => (b.lo || 0) - (a.lo || 0) || a.name.localeCompare(b.name)) };
+      const key = [e.sec, TradeText.line(e), T.mode === 'buy' ? [x.where, x.src || '', !!x.unsure].join('|') : ''].join('|');
+      if (!groups.has(key)) groups.set(key, { key, e, thumb: x.thumb, src: x.src, unsure: x.unsure, n: 0, at: [] });
+      const g = groups.get(key); g.n += x.n; if (!g.at.includes(x.where)) g.at.push(x.where);
+    }
+    const name = (a, b) => TradeText.line(a.e).localeCompare(TradeText.line(b.e));
+    const by = { points: (a, b) => sum(b) - sum(a), name, tier: (a, b) => b.e.tier - a.e.tier, curse: (a, b) => curse(a) - curse(b) };
+    return [...groups.values()].sort((a, b) => by[sort](a, b) || by.points(a, b) || by.tier(a, b) || by.curse(a, b) || name(a, b));
+  }
+
+  // ---------- showing it ----------
+  const colour = (e, v) => v.lo === null ? '' : TradeText.isGlyph(e.sec) ? ['', 'green', 'blue', 'purple'][v.lo] : Object.keys(SS_SOUL_RANGE).find(c => v.lo >= SS_SOUL_RANGE[c][0] && v.lo <= SS_SOUL_RANGE[c][1]);
+  const chip = (e, v) => v.lo === null ? (e.sec === 'raw' ? '' : ptsChip('', '?')) : ptsChip(colour(e, v), v.lo === v.hi ? v.lo : `${v.lo}–${v.hi}`);
+  function row(g) {
+    const { e } = g, tierCol = Object.keys(SS_TIERS).find(c => SS_TIERS[c].v === e.tier);
+    const cells = e.sec === 'other' ? [`<div class="ss-line tr-wide"><span>${esc(e.name)}</span></div>`]
+      : [0, 1, 2].map(i => e.aff[i] ? `<div class="ss-line">${icon(e.aff[i].name, 'ss-ic-sm')}${chip(e, e.aff[i])}<span>${esc(e.aff[i].name)}</span></div>`
+        : i === 2 && e.tier ? `<div class="ss-line"><span class="ss-dot" style="--c:${SS_HEX[tierCol]}"></span><span>${SS_TIERS[tierCol].n}</span></div>` : '<div class="tr-gap"></div>')
+        .concat(e.curse ? `<div class="ss-line ss-curse">${curseIcon(e.curse.name, 'ss-ic-sm')}${chip(e, e.curse)}<span>${esc(e.curse.name)} curse</span></div>` : '<div class="tr-gap"></div>');
+    return `<div class="tr-row">${g.thumb ? `<img class="ss-thumb" src="${g.thumb}" alt="">` : '<span class="ss-thumb tr-noimg">Text</span>'}${cells.join('')}
+      <div class="ss-where">${g.n > 1 ? `<span class="gl-count">×${g.n}</span>` : ''}${g.src ? '<span class="ss-flag">Interpreted</span>' : ''}${g.unsure ? '<span class="ss-flag">Check Picture</span>' : ''}${g.at.filter(Boolean).map(esc).join(', ')}</div>
+      <button class="btn btn-ghost ss-xs" type="button" data-trhide="${esc(g.key)}" aria-label="Hide ${esc(TradeText.line(e))}">Hide</button>${g.src ? `<div class="tr-src">“${esc(g.src)}”</div>` : ''}</div>`;
+  }
+  function renderFilters() {
+    const f = filter(); if (!f) return;
+    const d = blankFilter();
+    root.querySelectorAll('[data-trf]').forEach(b => { const is = f[b.dataset.trf].includes(b.dataset.trv); b.classList.toggle('is-on', is); b.setAttribute('aria-pressed', is); });
+    root.querySelector('[data-trv="glyph"]').hidden = T.mode === 'sell';
+    for (const [id, k] of Object.entries(PICKS)) $(id).value = f[k];
+    if (document.activeElement !== $('trFind')) $('trFind').value = f.find;
+    $('trEquipped').checked = f.equipped; $('trSplit').checked = T.split; $('trEqWrap').hidden = T.mode === 'buy'; $('trFind').placeholder = T.mode === 'buy' ? 'Affix, item or seller' : 'Affix or item';
+    $('trMatch').disabled = !f.affixes.length;
+    const n = Object.keys(d).filter(k => !['sort', 'match'].includes(k) && String(f[k]) !== String(d[k])).length;
+    $('trActive').textContent = n ? `${n} active` : ''; $('trReset').disabled = !n;
+  }
+  function render() {
+    if (!T.mode) return;
+    renderFilters();
+    const sell = T.mode === 'sell', f = filter(), { list, waiting } = sell ? selling() : buying();
+    if (sell) renderScan(); else renderBuy();
+    const fit = list.filter(x => passes(x, f)), sections = [];
+    let hiddenN = 0;
+    for (const [sec] of TradeText.SECTIONS) {
+      const groups = grouped(fit.filter(x => x.e.sec === sec), f.sort).filter(g => { const off = T.hidden[T.mode].includes(g.key); if (off) hiddenN += g.n; return !off; });
+      if (groups.length) sections.push({ sec, groups, n: groups.reduce((n, g) => n + g.n, 0) });
+    }
+    const total = list.reduce((n, x) => n + x.n, 0), shown = sections.reduce((n, s) => n + s.n, 0);
+    $('trListTitle').textContent = sell ? 'Items to Sell' : 'Items for Sale';
+    $('trCount').textContent = total ? `${shown} of ${plural(total, 'item')}` : '';
+    $('trResults').innerHTML = (sell ? X.repeatedPages().map(([a, b]) => `<div class="ss-note"><strong>Page ${a} and Page ${b} look like the same page.</strong> Remove one under <strong>Your Items</strong>, or its items will be counted twice.</div>`).join('') : '')
+      + (waiting ? `<div class="ss-note">${plural(waiting, 'item')} left out until you finish ${waiting === 1 ? 'it' : 'them'} under <strong>Scan Your Inventory</strong>.</div>` : '')
+      + (hiddenN ? `<div class="ss-note">${plural(hiddenN, 'item')} hidden. <button class="btn btn-ghost ss-xs" type="button" data-trshow>Show All</button></div>` : '')
+      + (sections.map(s => `<div class="sub-title">${TradeText.TITLE[s.sec]} (${s.n})</div><div class="gl-rows">${s.groups.map(row).join('')}</div>`).join('')
+        || `<div class="ss-empty">${total ? 'No items match these filters.' : sell ? 'Items you scan appear here.' : 'Items from the posts you add appear here.'}</div>`);
+    $('trPostCard').hidden = !sell;
+    if (!sell) return;
+    posts = TradeText.write(sections, T.split ? 2000 : Infinity);
+    $('trPostInfo').textContent = posts.length > 1 ? `${posts.length} messages` : '';
+    $('trPost').innerHTML = posts.map((t, i) => `<div class="gl-msg"><div class="ss-row"><span class="ss-label" style="margin:0">${posts.length > 1 ? `Message ${i + 1} of ${posts.length} · ` : ''}${t.length.toLocaleString()} characters</span>
+      <button class="btn btn-primary ss-sm" type="button" data-copy="${i}">Copy</button></div><pre class="gl-post" tabindex="0">${esc(t)}</pre></div>`).join('') || '<div class="ss-empty">The list to copy appears here.</div>';
+  }
+
+  // ---------- selling: the scan ----------
+  // Two pictures of the same art, compared at the size they were saved.
+  const alike = (a, b) => SSR.rank(X.unb64(a), SSR.CTS, [{ name: '', w: SSR.CTS, h: SSR.CTS, px: X.unb64(b) }], true)[0].d <= 9;
+  function needs() {
+    const stones = [], checks = [], reds = [], done = new Set();
+    const look = (it, p) => {
+      const st = statusOf(it);
+      if (st === 'unread') { const g = reds.find(r => alike(r.it.print, it.print)); if (g) g.n++; else reds.push({ it, n: 1 }); }
+      else if (st === 'check' && it.check) checks.push({ it, p });
+      else if (st === 'check' && !done.has(it.sig)) { done.add(it.sig); stones.push({ it, p }); }
+    };
+    for (const p of [...S.pages].sort((a, b) => a.n - b.n)) { p.items.forEach(it => look(it, p)); extras(p).forEach(it => look(it, p)); }
+    return { stones, checks, reds };
+  }
+  function prompt(pages, need) {
+    const left = T.total ? Array.from({ length: T.total }, (_, i) => i + 1).filter(n => !pages.some(p => p.n === n)) : [];
+    const live = !!Reader.stream, and = (l) => l.length > 1 ? `pages ${l.slice(0, -1).join(', ')} and ${l[l.length - 1]}` : `page ${l[0]}`;
+    if (!pages.length) return !live ? 'Press <strong>Capture Window</strong> above and choose the window that shows your phone, or paste screenshots of your inventory pages.'
+      : seen && seen.grid ? 'Your inventory is showing. Hold the page still for a moment.' : 'In the game, open <strong>Gear</strong> and scroll down until the whole <strong>Inventory</strong> shows.';
+    if (left.length) return live && !(seen && seen.grid) ? `Scroll back to <strong>Inventory</strong>. Still to scan: ${and(left)}.`
+      : live ? `Flip to <strong>page ${left.find(n => seen && n > seen.page) || left[0]}</strong>. Still to scan: ${and(left)}.` : `Still to scan: ${and(left)}.`;
+    const n = need.stones.length, rest = need.checks.length + need.reds.length, all = T.total ? 'Every page is in.' : `${plural(pages.length, 'page')} scanned.`;
+    if (n) return `${all} ${plural(n, 'soulstone')} ${n === 1 ? 'needs' : 'need'} exact points. ${live ? 'Open the <strong>Inventory Viewer</strong> in the game and tap each one, or type the points below.' : 'Paste a screenshot of each one in the <strong>Inventory Viewer</strong>, or type the points below.'}`;
+    return rest ? `${all} Finish the yellow and red squares you want to sell.` : `${all} Choose what to list under <strong>Filters</strong>.`;
+  }
+  const MARK = { ok: '✓', check: '?', unread: '✕', off: '', empty: '' };
+  const SAY = { ok: 'scanned', check: 'needs more information', unread: 'not recognised', off: 'not for sale', empty: 'empty' };
+  function square(it) {
+    const st = it ? statusOf(it) : 'empty';
+    const name = !it ? 'Empty' : it.kind === 'other' ? it.name || 'Unknown item' : TradeText.TITLE[entry(it).sec].replace(/s$/, '');
+    return `<button class="tr-sq is-${st}" type="button" ${it ? `data-trsq="${it.id}"` : 'disabled'} aria-label="${esc(name)}, ${SAY[st]}" title="${esc(name)}: ${SAY[st]}">${it ? `<img src="${it.thumb}" alt="">` : ''}<span>${MARK[st]}</span></button>`;
+  }
+  function renderScan() {
+    const pages = tradePages(), need = needs(), old = S.pages.length - pages.length;
+    $('trPrompt').innerHTML = prompt(pages, need) + (old ? ` <span class="tr-old">${plural(old, 'page')} scanned in another tab ${old === 1 ? 'has' : 'have'} only glyphs and rolled soulstones. Scan ${old === 1 ? 'it' : 'them'} again for the rest.</span>` : '');
+    $('trScanInfo').textContent = pages.length ? `${pages.length}${T.total ? ` of ${T.total}` : ''} ${pages.length === 1 && !T.total ? 'page' : 'pages'}` : '';
+    if (!pages.some(p => p.id === openPage)) openPage = pages.length ? pages[pages.length - 1].id : null;
+    const all = Math.max(T.total, ...pages.map(p => p.n), 0), worst = (p) => { const st = [...p.items, ...extras(p)].map(statusOf); return st.includes('unread') ? 'unread' : st.includes('check') ? 'check' : 'ok'; };
+    $('trPages').innerHTML = all ? '<span class="ss-label">Page</span>' + Array.from({ length: all }, (_, i) => { const p = pages.find(q => q.n === i + 1);
+      return `<button class="tr-page${p ? ` is-${worst(p)}` : ''}${p && p.id === openPage ? ' is-open' : ''}" type="button" ${p ? `data-trpage="${p.id}"` : 'disabled'} title="Page ${i + 1}${p ? '' : ', not scanned yet'}">${i + 1}</button>`; }).join('') : '';
+    const p = pages.find(q => q.id === openPage), items = p ? [...p.items, ...extras(p)] : [];
+    const slots = items.every(it => it.slot) ? Array.from({ length: COLS * ROWS }, (_, i) => items.find(it => it.slot.row === Math.floor(i / COLS) + 1 && it.slot.col === i % COLS + 1)) : items;
+    $('trGrid').innerHTML = p ? `<div class="tr-grid">${slots.map(square).join('')}</div>
+      <div class="tr-key"><span class="is-ok">✓ Scanned</span><span class="is-check">? Needs more information</span><span class="is-unread">✕ Not recognised</span><span class="is-empty">Empty</span></div>` : '';
+    renderNeeds(need);
+  }
+  function renderNeeds({ stones, checks, reds }) {
+    const host = $('trNeeds'), at = ({ it, p }) => `Page ${p.n}` + (it.slot ? ` · row ${it.slot.row}, slot ${it.slot.col}` : ''), few = (l) => l.slice(0, 12), more = (l) => l.length > 12 ? `<div class="hint">${l.length - 12} more appear as you finish these.</div>` : '';
+    const html = (stones.length ? `<div class="sub-title">Soulstones Without Exact Points (${stones.length})</div><div class="ss-items">${few(stones).map(x => X.itemCard(x.it, at(x), { inputs: true })).join('')}</div>${more(stones)}` : '')
+      + (checks.length ? `<div class="sub-title">Check What Was Read (${checks.length})</div><div class="ss-items">${few(checks).map(x => X.itemCard(x.it, at(x), { click: true })).join('')}</div>${more(checks)}` : '')
+      + (reds.length ? `<div class="sub-title">Not Recognised (${reds.length})</div><div class="hint">Name an item once and it's recognised on every page, or leave it out.</div>
+        <div class="tr-reds">${few(reds).map(({ it, n }) => `<form class="tr-red" data-trred="${it.id}"><img class="ss-thumb" src="${it.thumb}" alt="">
+          <div><div class="ss-row ss-tight"><input class="tr-name" name="name" maxlength="40" autocomplete="off" placeholder="Item name" aria-label="Item name"><button class="btn btn-primary ss-sm" type="submit">Save</button><button class="btn btn-ghost ss-sm" type="button" data-troff="${it.id}">Not for Sale</button>${n > 1 ? `<span class="gl-count">×${n}</span>` : ''}</div>
+          ${X.session.has(it.id) ? `<div class="ss-row ss-tight tr-kinds"><span class="hint">Or it's a</span>${[...SS_STATS.map(s => `${s} Glyph`), 'Soulstone'].map(k => `<button class="btn btn-ghost ss-xs" type="button" data-trkind="${k}" data-for="${it.id}">${k}</button>`).join('')}</div>` : ''}</div></form>`).join('')}</div>${more(reds)}` : '');
+    if (html === needsHTML && host.childElementCount) return;
+    // keep what is being typed while a new page comes in
+    const key = (el) => el.dataset.sv ? `[data-sv="${el.dataset.sv}"][data-k="${el.dataset.k}"]` : el.name === 'name' ? `[data-trred="${el.form.dataset.trred}"] .tr-name` : '';
+    const typed = [...host.querySelectorAll('input')].filter(el => el.value && el.value !== el.defaultValue).map(el => [key(el), el.value]), focus = host.contains(document.activeElement) ? key(document.activeElement) : '';
+    needsHTML = html; host.innerHTML = html;
+    for (const [k, v] of typed) { const el = k && host.querySelector(k); if (el && !el.defaultValue) el.value = v; }
+    const el = focus && host.querySelector(focus); if (el) el.focus({ preventScroll: true });
+  }
+  function teach(id, name) {   // '' means not for sale
+    const it = tradePages().flatMap(p => p.extra).find(x => x.id === id); if (!it) return;
+    T.names = T.names.concat([[name, it.print]]).slice(-150);
+    for (const p of tradePages()) for (const x of p.extra) if (x.kind === 'other' && !x.name && !x.off) {
+      const s = X.session.get(x.id), n = x === it ? name : s ? nameOf(SSR.centreCrop(s.nt), SSR.CENS, s.soft) : nameOf(X.unb64(x.print), SSR.CTS, true);
+      if (n !== undefined) { x.name = n || null; x.off = n === ''; }
+    }
+    save(); render();
+  }
+  function teachKind(id, label) {   // a glyph type the scanner has no picture of yet
+    const s0 = X.session.get(id); if (!s0) return;
+    X.learnCentre(label, SSR.innerOf(SSR.centreCrop(s0.nt), SSR.CENS, SSR.CTS));
+    for (const p of tradePages()) for (const x of extras(p)) {
+      const s = x.kind === 'other' && !x.name && !x.off && X.session.get(x.id); if (!s) continue;
+      const it = X.rebuild(s, x.id === id ? label : null, x.thumb); if (!it) continue;
+      it.slot = x.slot; p.extra = p.extra.filter(y => y !== x);
+      if (it.unrolled) p.extra.push(it);
+      else { p.items.push(it); if (it.slot) p.items.sort((a, b) => a.slot.row - b.slot.row || a.slot.col - b.slot.col); p.sig = X.pageSig(p.items); }
+    }
+    save(); X.renderItems(); render();
+  }
+
+  // ---------- buying: posts and pictures ----------
+  function buyNote(t) { $('trBuyNote').textContent = t; $('trBuyNote').hidden = !t; }
+  async function addPicture(blob, name) {
+    let bmp; try { bmp = await createImageBitmap(blob); } catch { buyNote('That file could not be opened as a picture. Try a PNG or JPEG.'); return; }
+    const cv = X.snapshot(bmp, bmp.width, bmp.height); try { bmp.close(); } catch {}
+    const res = X.readScreen(cv, null, true), items = [];
+    const cards = res.viewer.filter(c => c.item), key = (it) => it.kind + it.aff.map(a => a.name).join() + (it.curse ? it.curse.name : '');
+    for (const c of cards) items.push({ it: c.item, vals: c.sig ? { a: c.a, c: c.c } : null });
+    // the viewer shows a card for each tapped item, and the same item again in its grid
+    for (const it of [...res.inventory, ...res.equipped, ...res.extra]) if (it.kind === 'other' ? it.name : !cards.some(c => key(c.item) === key(it))) items.push({ it, vals: null });
+    const good = items.filter(x => whole({ ...x.it, check: false })), bad = items.length - good.length + res.extra.filter(x => x.kind === 'other' && !x.name && !x.off).length;
+    if (!good.length) { buyNote(`No items were found in ${name}. If it's a picture of text, copy the text from Discord instead. Otherwise try a larger picture that shows the whole items.`); return; }
+    const used = T.shots.map(s => s.name); let label = name, i = 2; while (used.includes(label)) label = `${name} (${i++})`;
+    T.shots.push({ id: X.uid(), name: label, items: good.map(x => ({ e: entry(x.it, x.vals), thumb: x.it.thumb, unsure: !!x.it.check })) });
+    buyNote(bad ? `${plural(bad, 'item')} in ${label} could not be read and ${bad === 1 ? 'is' : 'are'} left out.` : '');
+    save(); render();
+  }
+  async function addPictures(files) { for (const f of files) if (f.type.startsWith('image/')) await addPicture(f, f.name && f.name !== 'image.png' ? f.name : 'Pasted picture'); }
+  function renderBuy() {
+    if (document.activeElement !== $('trText')) $('trText').value = T.text;
+    const n = parsed.items.length, sellers = new Set(parsed.items.map(x => x.seller).filter(Boolean)).size;
+    $('trBuyInfo').textContent = [sellers ? plural(sellers, 'seller') : '', T.shots.length ? plural(T.shots.length, 'picture') : ''].filter(Boolean).join(' · ');
+    $('trBuyClear').disabled = !T.text && !T.shots.length;
+    $('trShots').innerHTML = T.shots.map(s => `<span class="ss-page"><span>${esc(s.name)}: ${plural(s.items.length, 'item')}</span><button class="ss-x" type="button" data-trshot="${s.id}" aria-label="Remove ${esc(s.name)}">×</button></span>`).join('');
+    const box = $('trSkipped'), notes = parsed.skipped;
+    box.hidden = !notes.length && !parsed.wanted;
+    box.firstElementChild.textContent = [notes.length ? `${plural(notes.length, 'line')} without an item` : '', parsed.wanted ? `${plural(parsed.wanted, 'line')} from buyers left out` : ''].filter(Boolean).join(' · ');
+    box.lastElementChild.innerHTML = notes.map(t => `<div>${esc(t)}</div>`).join('');
+    if (T.text.trim() && !n && !T.shots.length) $('trSkipped').open = true;
+  }
+
+  // ---------- events ----------
+  function setMode(mode) {
+    T.mode = mode;
+    root.querySelectorAll('[data-trmode]').forEach(b => { const is = b.dataset.trmode === mode; b.classList.toggle('active', is); b.setAttribute('aria-pressed', is); });
+    $('trBuy').hidden = mode !== 'buy'; $('trSell').hidden = mode !== 'sell'; $('trList').hidden = !mode;
+    $('trFind').value = mode ? filter().find : '';
+    X.reading(mode === 'sell');
+    bar.hidden = mode !== 'sell' && !Reader.stream;
+    render();
+  }
+  on(root, 'click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const d = b.dataset, f = filter();
+    if (d.trmode) { if (d.trmode !== T.mode) { setMode(d.trmode); save(); } return; }
+    if (d.trpage) { openPage = d.trpage; return renderScan(); }
+    if (d.trsq) {
+      const x = X.findItem(d.trsq), sel = [`[data-sv="${d.trsq}"]`, `#trNeeds [data-edit="${d.trsq}"]`, `[data-trred="${d.trsq}"] .tr-name`].map(q => $('trNeeds').querySelector(q)).find(Boolean);
+      if (sel) { sel.scrollIntoView({ block: 'center', behavior: 'smooth' }); sel.focus({ preventScroll: true }); }
+      else if (x) { $('ssItemsCard').open = true; X.openEditor(d.trsq); }
+      return;
+    }
+    if (d.copy) return void copy(b);
+    if (d.troff) return teach(d.troff, '');
+    if (d.trkind) return teachKind(d.for, d.trkind);
+    if (d.trhide) T.hidden[T.mode].push(d.trhide);
+    else if (d.trshow !== undefined) T.hidden[T.mode] = [];
+    else if (d.trf) f[d.trf] = f[d.trf].includes(d.trv) ? f[d.trf].filter(x => x !== d.trv) : f[d.trf].concat(d.trv);
+    else if (d.trshot) T.shots = T.shots.filter(s => s.id !== d.trshot);
+    else if (b.id === 'trReset') { T.filters[T.mode] = { ...blankFilter(), sort: f.sort }; $('trFind').value = ''; }
+    else if (b.id === 'trBuyClear') { T.text = ''; T.shots = []; T.hidden.buy = []; $('trText').value = ''; buyNote(''); }
+    else if (b.id === 'trOpen') return $('trFile').click();
+    else return;
+    save(); render();
+  });
+  on(root, 'change', (e) => {
+    const t = e.target, f = filter();
+    if (PICKS[t.id]) { const k = PICKS[t.id]; f[k] = typeof blankFilter()[k] === 'number' ? +t.value : t.value; }
+    else if (t.id === 'trEquipped') f.equipped = t.checked;
+    else if (t.id === 'trSplit') T.split = t.checked;
+    else if (t.id === 'trFile') { const files = [...t.files]; t.value = ''; return void addPictures(files); }
+    else return;
+    save(); render();
+  });
+  let typing = 0;
+  on(root, 'input', (e) => {
+    if (e.target.id === 'trFind') filter().find = e.target.value; else if (e.target.id === 'trText') T.text = e.target.value; else return;
+    clearTimeout(typing); typing = setTimeout(() => { save(); render(); }, 150);
+  });
+  on(root, 'submit', (e) => { const id = e.target.dataset.trred; if (!id) return; e.preventDefault(); const v = e.target.elements.name.value.trim().replace(/\s+/g, ' '); if (v) teach(id, v); });
+  const box = $('trBuyCard');
+  on(box, 'dragover', (e) => { e.preventDefault(); box.classList.add('tr-drop'); });
+  on(box, 'dragleave', () => box.classList.remove('tr-drop'));
+  on(box, 'drop', (e) => { const files = [...(e.dataTransfer?.files || [])]; box.classList.remove('tr-drop'); if (files.length) { e.preventDefault(); addPictures(files); } });
+  async function copy(btn) {
+    const pre = btn.closest('.gl-msg').querySelector('pre');
+    try { await navigator.clipboard.writeText(posts[+btn.dataset.copy]); btn.textContent = 'Copied'; }
+    catch { getSelection().selectAllChildren(pre); btn.textContent = 'Selected, now copy it'; }
+    setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+  }
+
+  // the question comes first on this tab, so the shared Screen Reader bar sits below it, and only Selling needs it
+  const bar = $('readerBar'), home = bar.nextElementSibling;
+  $('trBar').append(bar);
+  return {
+    slot, keep, render,
+    start() { setMode(T.mode); },
+    destroy() { clearTimeout(typing); home.before(bar); bar.hidden = false; },
+    // each look at the live screen: whether the inventory grid shows, and its page number
+    saw(res) { const now = res ? { grid: !!res.area, page: res.pageNo ? res.pageNo.n : 0 } : null; if (JSON.stringify(now) === JSON.stringify(seen)) return; seen = now; if (T.mode === 'sell') renderScan(); },
+    paste(im) { if (T.mode !== 'buy') return T.mode !== 'sell'; addPictures([im]); return true; },
+    extras: () => tradePages().flatMap(p => extras(p).map(it => ({ it, where: `Page ${p.n}`, page: p, extra: true }))),
+    cleared() { T.total = 0; T.hidden.sell = []; openPage = null; },
+  };
+}
+
 // === main ===
 
 
@@ -6926,7 +7457,7 @@ const views = {
   zen:     { init: zenInit,     destroy: zenDestroy },
   souls:   { init: soulsInit,   destroy: soulsDestroy },
   salvage: { init: salvageInit, destroy: soulsDestroy },
-  glyphs:  { init: glyphListInit, destroy: soulsDestroy },
+  trade:   { init: tradeInit,   destroy: soulsDestroy },
   advisor: { init: advisorInit, destroy: advisorDestroy },
 };
 
@@ -6993,7 +7524,7 @@ footerLinks.forEach(a => {
   });
 });
 
-loadView(getActiveView() || 'grid');
+loadView(views[getActiveView()] ? getActiveView() : 'grid');
 
 (function () {
     function updateEmbedZoom() {
