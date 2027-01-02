@@ -5028,7 +5028,7 @@ async function soulsInit(root) {
       <div class="sub-title">Exact Soulstone Points</div>
       <ul>
         <li>The Gear screen only shows a range by color: green 1–3, blue 4–5, purple 6–7, orange 8–10. Builds use cautious estimates until you confirm the numbers.</li>
-        <li>To confirm, open the soulstone in the game's <strong>Inventory Viewer</strong> and add that screen, or type the numbers under <strong>Your Items</strong>. They're remembered.</li>
+        <li>To confirm, open the soulstone in the game's <strong>Inventory Viewer</strong> and add that screen, or type the numbers under <strong>Your Items</strong>. They're remembered, and the soulstone moves to <strong>Verified Soulstones</strong>.</li>
       </ul>
       <div class="sub-title">Reading a Glyph</div>
       <ul>
@@ -5746,7 +5746,17 @@ async function createSoulsApp(root, tool = 'souls') {
   }
   function soulVals(it) { return S.soulValues[it.sig] || null; }
   function soulReady(it) { const v = soulVals(it); return !!(v && v.a.length === it.aff.length && v.a.every(n => Number.isFinite(n)) && (it.curse ? Number.isFinite(v.c) : true)); }
+  function soulFits(it) {   // every point value is possible for its colour
+    const v = soulVals(it), fits = (col, n) => { const r = rangeOf(col); return !r || (n >= r[0] && n <= r[1]); };
+    return it.aff.every((a, i) => fits(a.col, v.a[i])) && (!it.curse || fits(it.curse.col, v.c));
+  }
+  const verified = (it) => it.kind === 'soulstone' && soulReady(it) && soulFits(it) && !it.check;
   function ptsChip(col, pts) { return `<span class="ss-pts" style="--c:${SS_HEX[col] || '#777'}">${pts ?? '?'}</span>`; }
+  function soulTags(it) {
+    if (!soulReady(it)) return '<span class="ss-flag">Range only</span>';
+    return (it.check ? '<span class="ss-flag">Check</span>' : !soulFits(it) ? '<span class="ss-flag">Check points</span>' : '')
+      + ({ viewer: '<span class="ss-tag">From Inventory Viewer</span>', typed: '<span class="ss-tag">Manually Entered</span>' }[soulVals(it).src] || '');
+  }
   function itemCard(it, where, opts = {}) {
     const lines = [];
     if (it.kind === 'glyph') {
@@ -5763,10 +5773,7 @@ async function createSoulsApp(root, tool = 'souls') {
         ? numIn(it, 'c', it.curse.col, v && Number.isFinite(v.c) ? v.c : '', it.curse.name + ' curse points')
         : ptsChip(it.curse.col, v ? v.c : '?')}</div>`);
     }
-    const sv = it.kind === 'soulstone' ? soulVals(it) : null;
-    const flag = it.kind === 'soulstone' && opts.inputs
-      ? (!soulReady(it) ? '<span class="ss-flag">Range only</span>' : sv && sv.src === 'viewer' ? '<span class="ss-tag">From Inventory Viewer</span>' : '')
-      : (it.check ? '<span class="ss-flag">Check</span>' : '');
+    const flag = it.kind === 'soulstone' && opts.inputs ? soulTags(it) : it.check ? '<span class="ss-flag">Check</span>' : '';
     return `<div class="ss-item${it.check ? ' is-check' : ''}${opts.click ? ' is-click' : ''}" ${opts.click ? `data-edit="${it.id}" tabindex="0" role="button" aria-label="Edit this item"` : ''}>
       <img class="ss-thumb" src="${it.thumb}" alt="">
       <div class="ss-item-body"><div class="ss-where">${esc(where)}${flag}</div>${lines.join('')}</div></div>`;
@@ -5776,7 +5783,7 @@ async function createSoulsApp(root, tool = 'souls') {
     const r = rangeOf(col), bad = r && val !== '' && (val < r[0] || val > r[1]);
     return `<input class="ss-num${bad ? ' is-bad' : ''}" type="number" min="0" max="10" inputmode="numeric" data-sv="${it.id}" data-k="${k}" value="${val}" placeholder="${r ? (r[0] === r[1] ? r[0] : r[0] + '–' + r[1]) : ''}" title="${r ? `This colour means ${r[0]}–${r[1]} points` : ''}" style="--c:${SS_HEX[col] || '#777'}" aria-label="${esc(label)}">`;
   }
-  let editing = null, glyphOpen = false, openPreview = null;
+  let editing = null, glyphOpen = false, verifiedOpen = false, shownSouls = '', openPreview = null;
   function renderRescan() {
     const p = rescanId && S.pages.find(q => q.id === rescanId), n = $('ssRescanNote');
     if (!n) return;
@@ -5811,14 +5818,29 @@ async function createSoulsApp(root, tool = 'souls') {
       <button class="ss-x" data-pdel="${p.id}" type="button" aria-label="Remove page ${p.n}">×</button></span>`).join('')}</div>
       ${openPreview && pagePreview.has(openPreview) ? `<div class="ss-pprev"><img src="${pagePreview.get(openPreview)}" alt="Last read of this page"><div class="hint">Green ✓ = read, yellow ? = check, red ✕ = has an item but could not be read, grey = scanned but not a glyph or soulstone, dashed = empty. Press Rescan to read this page again.</div></div>` : ''}` : '';
     // soulstones first (they need points), then glyphs
-    const stones = tool === 'salvage' ? [] : items.filter(x => x.it.kind === 'soulstone'), glyphs = items.filter(x => x.it.kind === 'glyph');
+    const souls = tool === 'salvage' ? [] : items.filter(x => x.it.kind === 'soulstone'), stones = souls.filter(x => !verified(x.it)), done = souls.filter(x => verified(x.it)), glyphs = items.filter(x => x.it.kind === 'glyph');
+    shownSouls = soulKey();
+    glyphOpen = $('ssGlyphFold')?.open ?? glyphOpen; verifiedOpen = $('ssVerifiedFold')?.open ?? verifiedOpen;
     $('ssItems').innerHTML = items.length ? `
       ${stones.length ? `<div class="ss-label">Soulstones: exact points (0–10). Type them, or add an Inventory Viewer screenshot</div><div class="ss-items">${stones.map(x => itemCard(x.it, x.where, { inputs: true, click: true })).join('')}</div>` : ''}
       ${glyphs.filter(x => x.it.check).length ? `<div class="ss-label" style="margin-top:12px">Glyphs to check</div><div class="ss-items">${glyphs.filter(x => x.it.check).map(x => itemCard(x.it, x.where, { click: true })).join('')}</div>` : ''}
+      ${done.length ? `<details class="ss-fold" id="ssVerifiedFold"${verifiedOpen ? ' open' : ''}><summary>Verified Soulstones (${done.length})</summary><div class="ss-items">${done.map(x => itemCard(x.it, x.where, { inputs: true, click: true })).join('')}</div></details>` : ''}
       ${glyphs.length ? `<details class="ss-fold" id="ssGlyphFold"${glyphOpen ? ' open' : ''}><summary>All glyphs (${glyphs.length})</summary><div class="ss-items">${glyphs.map(x => itemCard(x.it, x.where, { click: true })).join('')}</div></details>` : ''}
       <div id="ssEditor"></div>` : '<div class="ss-empty">Scanned glyphs and soulstones appear here.</div>';
     if (editing) openEditor(editing);
   }
+  const soulKey = () => allItems().filter(x => x.it.kind === 'soulstone').map(x => x.it.id + verified(x.it) + soulTags(x.it)).join();
+  // typed points relabel and move a soulstone only once its card is left and any click is over, so nothing shifts under the pointer
+  function settleSouls() {
+    if (!alive || pressing || soulKey() === shownSouls) return;
+    const el = document.activeElement, here = el && el.dataset.sv && $('ssItems').contains(el) ? el : null;
+    if (here) { const x = findItem(here.dataset.sv); if (x && verified(x.it) !== !!here.closest('#ssVerifiedFold')) return; }
+    const top = here && here.getBoundingClientRect().top, typed = here && here.value;
+    renderItems();
+    const next = here && $('ssItems').querySelector(`[data-sv="${here.dataset.sv}"][data-k="${here.dataset.k}"]`);
+    if (next) { next.value = typed; next.focus({ preventScroll: true }); window.scrollBy(0, next.getBoundingClientRect().top - top); }
+  }
+  let pressing = false;
   function findItem(id) { for (const x of allItems().concat(trade ? trade.extras() : [])) if (x.it.id === id) return x; return null; }
   function openEditor(id) {
     const x = findItem(id); const host = $('ssEditor'); if (!x || !host) { editing = null; return; }
@@ -6100,7 +6122,9 @@ async function createSoulsApp(root, tool = 'souls') {
     const k = { ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, -sv], ArrowDown: [0, sv] }[e.key];
     if (!k) return; e.preventDefault(); a.x += k[0]; a.y += k[1]; clearTimeout(keyT); drawPreview(); keyT = setTimeout(afterAreaChange, 200);
   });
-  on(root, 'toggle', (e) => { if (e.target.id === 'ssGlyphFold') glyphOpen = e.target.open; }, true);
+  on(root, 'focusout', (e) => { if (e.target.dataset.sv) setTimeout(settleSouls); });
+  on(document, 'pointerdown', () => { pressing = true; }, true);
+  for (const end of ['pointerup', 'pointercancel']) on(document, end, () => { pressing = false; setTimeout(settleSouls); }, true);
   on($('ssClear'), 'click', () => {
     const c = $('ssConfirm');
     c.innerHTML = 'Remove every scanned page and equipped item? Soulstone points, fixes and settings are kept. <button class="btn btn-danger ss-sm" id="ssClearYes" type="button">Remove</button> <button class="btn btn-ghost ss-sm" id="ssClearNo" type="button">Keep</button>';
@@ -6156,8 +6180,6 @@ async function createSoulsApp(root, tool = 'souls') {
       v.src = 'typed'; S.soulValues[it.sig] = v; save();
       const col = t.dataset.k === 'c' ? (it.curse && it.curse.col) : (it.aff[+t.dataset.k] || {}).col, r = rangeOf(col);
       t.classList.toggle('is-bad', !!(r && Number.isFinite(n) && (n < r[0] || n > r[1])));
-      const card = t.closest('.ss-item'); const fl = card && card.querySelector('.ss-flag');
-      if (fl && soulReady(it)) fl.remove();
       scheduleBuilds(); return;
     }
     else return;
