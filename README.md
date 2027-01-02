@@ -17,6 +17,7 @@ There is nothing to install and no account to make.
 | **Diamond EV** | Shows the payouts for your wager and when to cash out. |
 | **Soulstone Builds** | Scans your inventory and ranks the best soulstone and glyph sets for the affixes you want. |
 | **Salvage Affixes** | Lists glyphs to salvage: ones you own better versions of, or whose affixes you don't want. |
+| **Trading Helper** | Selling: scans your inventory and turns the items you pick into a post. Buying: reads sellers' posts and pictures into a list you can filter. |
 | **Soulstone Enchanting** | Tells you which line to enchant next to reach 9/6/3 or 6/6/6. |
 
 ## Getting started
@@ -31,7 +32,7 @@ You only connect once. The capture stays on when you switch tabs.
 You can also use the page without a capture:
 
 - **School, Sanctum and Soulstone Enchanting:** enter what you see by hand.
-- **Soulstone Builds, Salvage Affixes and Soulstone Enchanting:** add screenshots.
+- **Soulstone Builds, Salvage Affixes, Trading Helper and Soulstone Enchanting:** add screenshots.
 - **Diamond EV:** never needs a capture.
 
 Zen always needs one, because it has to watch the tiles light up.
